@@ -29,8 +29,8 @@ jobs:
       - name: Install Android build tools
         run: |
           set +o pipefail
-          yes | sdkmanager --licenses
-          sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0' 'ndk;30.0.16248370' 'cmake;3.22.1'
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-37.2' 'build-tools;37.0.0' 'ndk;30.0.16248370' 'cmake;3.22.1'
 
       - name: Restore release signing key
         env:
