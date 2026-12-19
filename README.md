@@ -2,7 +2,7 @@
 
 ## MaterialFilesDuo — a personal fork
 
-This is an **unofficial fork** of [Hai Zhang's Material Files](https://github.com/zhanghai/MaterialFiles). The goal was to stay as close as possible to the original app while adding a few small features that are useful in my own use. The panel navigation and audio player were inspired by the ease of use of Solid Explorer. The Android app is still named **Material Files**; this fork uses the package `me.dorak4i.android.files`.
+This is an **unofficial fork** of [Hai Zhang's Material Files](https://github.com/zhanghai/MaterialFiles). The goal was to stay as close as possible to the original app while adding a few small features that are useful in my own use. The panel navigation and audio player were inspired by the ease of use of Solid Explorer.
 
 ### Additions to the original app
 
