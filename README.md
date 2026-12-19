@@ -1,6 +1,4 @@
-# Material Files
-
-## MaterialFilesDuo — a personal fork
+# Material Files Duo
 
 This is an **unofficial fork** of [Hai Zhang's Material Files](https://github.com/zhanghai/MaterialFiles). The goal was to stay as close as possible to the original app while adding a few small features that are useful in my own use. The panel navigation and audio player were inspired by the ease of use of Solid Explorer.
 
