@@ -27,8 +27,6 @@ This is an **unofficial fork**. The original app, its design, architecture, and 
 
 Download this fork's APKs from [MaterialFilesDuo Releases](https://github.com/arnaldoroiz/MaterialFilesDuo/releases). They are signed separately from the official builds. For the original app, see [Hai Zhang's releases](https://github.com/zhanghai/MaterialFiles/releases).
 
----
-
 ## Original Material Files README
 
 The text below is retained from Hai Zhang's Material Files README. First-person statements, screenshots, badges, and store links in that section refer to the original project.
