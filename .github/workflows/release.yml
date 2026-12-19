@@ -26,11 +26,11 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android build tools
-        run: sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0' 'ndk;30.0.16248370' 'cmake;3.22.1'
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses
+          sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0' 'ndk;30.0.16248370' 'cmake;3.22.1'
 
       - name: Restore release signing key
         env:
@@ -66,3 +66,4 @@ jobs:
           name: MaterialFilesDuo ${{ inputs.tag || github.ref_name }}
           files: MaterialFilesDuo.apk
           generate_release_notes: true
+
