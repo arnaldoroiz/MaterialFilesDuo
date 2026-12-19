@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">שחזור תיקיות החלוניות</string>
+    <string name="settings_panel_count_title">חלוניות</string>
+    <string name="file_create_archive_header_encryption">הצפנת שמות קבצים</string>
+    <string-array name="settings_panel_count_entries">
+        <item>חלונית אחת</item>
+        <item>2 חלוניות</item>
+        <item>3 חלוניות</item>
+    </string-array>
+    <string name="audio_player_previous">השמע הקודם</string>
+    <string name="audio_player_pause">השהיה</string>
+    <string name="audio_player_play">ניגון</string>
+    <string name="audio_player_next">השמע הבא</string>
+</resources>

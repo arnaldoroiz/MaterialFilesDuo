@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">بازیابی پوشه‌های پنل‌ها</string>
+    <string name="settings_panel_count_title">پنل‌ها</string>
+    <string name="file_create_archive_header_encryption">رمزگذاری نام فایل‌ها</string>
+    <string-array name="settings_panel_count_entries">
+        <item>۱ پنل</item>
+        <item>۲ پنل</item>
+        <item>۳ پنل</item>
+    </string-array>
+    <string name="audio_player_previous">صدای قبلی</string>
+    <string name="audio_player_pause">مکث</string>
+    <string name="audio_player_play">پخش</string>
+    <string name="audio_player_next">صدای بعدی</string>
+</resources>

@@ -1,6 +1,28 @@
 # Material Files
 
-[本文中文版](README_zh-CN.md)
+## MaterialFilesDuo — a personal fork
+
+This is an **unofficial fork** of [Hai Zhang's Material Files](https://github.com/zhanghai/MaterialFiles). The goal was to stay as close as possible to the original app while adding a few small features that are useful in my own use. The panel navigation and audio player were inspired by the ease of use of Solid Explorer. The Android app is still named **Material Files**; this fork uses the package `me.dorak4i.android.files`.
+
+### Additions to the original app
+
+- One, two, or three swipeable panels, each with its own folder, and an option to restore those folders on launch.
+- A navigation drawer that opens with a swipe from the first panel, and copying or moving files between panels.
+- A built-in audio player with playback controls and seeking.
+- Creating and extracting password-protected `.7z` archives, with optional file-name encryption when creating an archive.
+- Quick Rename and Select all actions in the selection toolbar.
+
+These additions were integrated with the help of **AI** and refined through hands-on testing. The original app, its architecture, interface, and most of its features are the work of **Hai Zhang** and the [Material Files contributors](https://github.com/zhanghai/MaterialFiles/graphs/contributors). The 7z integration uses [SevenZipJBinding for Android](https://github.com/WirelessAlien/sevenzipjbinding), with [ZipXtract](https://github.com/WirelessAlien/ZipXtract) as a reference. This fork remains under the original project's [GPL-3.0-or-later license](LICENSE).
+
+Download this fork's APKs from [MaterialFilesDuo Releases](https://github.com/arnaldoroiz/MaterialFilesDuo/releases). They are signed separately from the official builds. For the original app, see [Hai Zhang's releases](https://github.com/zhanghai/MaterialFiles/releases).
+
+---
+
+## Original Material Files README
+
+The text below is retained from Hai Zhang's Material Files README. First-person statements, screenshots, badges, and store links in that section refer to the original project.
+
+[Chinese translation of the original README](README_zh-CN.md)
 
 [![Android CI status](https://github.com/zhanghai/MaterialFiles/workflows/Android%20CI/badge.svg)](https://github.com/zhanghai/MaterialFiles/actions) [![GitHub release](https://img.shields.io/github/v/release/zhanghai/MaterialFiles)](https://github.com/zhanghai/MaterialFiles/releases) [![License](https://img.shields.io/github/license/zhanghai/MaterialFiles?color=blue)](LICENSE)
 

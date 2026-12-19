@@ -26,6 +26,13 @@ import me.zhanghai.android.files.theme.night.NightMode
 import java.io.File
 
 object Settings {
+    val RESTORE_PANEL_FOLDERS: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(R.string.pref_key_restore_panel_folders,
+            R.bool.pref_default_value_restore_panel_folders)
+
+    val PANEL_COUNT: SettingLiveData<String> =
+        StringSettingLiveData(R.string.pref_key_panel_count,
+            R.string.pref_default_value_panel_count)
     val STORAGES: SettingLiveData<List<Storage>> =
         ParcelValueSettingLiveData(
             R.string.pref_key_storages,

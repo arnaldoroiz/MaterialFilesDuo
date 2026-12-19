@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Atkurti skydelių aplankus</string>
+    <string name="settings_panel_count_title">Skydeliai</string>
+    <string name="file_create_archive_header_encryption">Šifruoti failų pavadinimus</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 skydelis</item>
+        <item>2 skydeliai</item>
+        <item>3 skydeliai</item>
+    </string-array>
+    <string name="audio_player_previous">Ankstesnis garso failas</string>
+    <string name="audio_player_pause">Pristabdyti</string>
+    <string name="audio_player_play">Leisti</string>
+    <string name="audio_player_next">Kitas garso failas</string>
+</resources>

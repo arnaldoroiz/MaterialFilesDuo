@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">パネルのフォルダーを復元</string>
+    <string name="settings_panel_count_title">パネル</string>
+    <string name="file_create_archive_header_encryption">ファイル名を暗号化</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 パネル</item>
+        <item>2 パネル</item>
+        <item>3 パネル</item>
+    </string-array>
+    <string name="audio_player_previous">前の音声</string>
+    <string name="audio_player_pause">一時停止</string>
+    <string name="audio_player_play">再生</string>
+    <string name="audio_player_next">次の音声</string>
+</resources>

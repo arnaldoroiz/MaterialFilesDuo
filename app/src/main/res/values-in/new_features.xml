@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Pulihkan folder panel</string>
+    <string name="settings_panel_count_title">Panel</string>
+    <string name="file_create_archive_header_encryption">Enkripsi nama berkas</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panel</item>
+        <item>2 panel</item>
+        <item>3 panel</item>
+    </string-array>
+    <string name="audio_player_previous">Audio sebelumnya</string>
+    <string name="audio_player_pause">Jeda</string>
+    <string name="audio_player_play">Putar</string>
+    <string name="audio_player_next">Audio berikutnya</string>
+</resources>

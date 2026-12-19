@@ -25,6 +25,7 @@ import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.PathInterpolator
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -41,8 +42,10 @@ import androidx.core.graphics.drawable.IconCompat
 import androidx.core.view.GravityCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updatePaddingRelative
+import androidx.customview.widget.ViewDragHelper
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.commit
 import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.GridLayoutManager
@@ -71,6 +74,7 @@ import me.zhanghai.android.files.file.extension
 import me.zhanghai.android.files.file.fileProviderUri
 import me.zhanghai.android.files.file.isApk
 import me.zhanghai.android.files.file.isImage
+import me.zhanghai.android.files.file.isAudio
 import me.zhanghai.android.files.filejob.FileJobService
 import me.zhanghai.android.files.filelist.FileSortOptions.By
 import me.zhanghai.android.files.filelist.FileSortOptions.Order
@@ -166,6 +170,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private val argsPath by lazy { args.intent.extraPath }
 
     private val viewModel by viewModels { { FileListViewModel() } }
+    private val sharedPasteViewModel by activityViewModels<SharedPasteViewModel>()
+    private var panelActive = true
+    private var fileListObserved = false
 
     private lateinit var binding: Binding
 
@@ -176,6 +183,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private lateinit var overlayActionMode: ToolbarActionMode
 
     private lateinit var bottomActionMode: ToolbarActionMode
+
+    private var navigateUpBackCallback: OnBackPressedCallback? = null
+    private var speedDialBackCallback: OnBackPressedCallback? = null
 
     private lateinit var layoutManager: GridLayoutManager
 
@@ -196,6 +206,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         super.onCreate(savedInstanceState)
 
         setHasOptionsMenu(true)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        if (viewModel.hasTrail) outState.putString("panel_path", viewModel.currentPath.toUri().toString())
+        super.onSaveInstanceState(outState)
     }
 
     override fun onCreateView(
@@ -219,8 +234,35 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         navigationFragment.listener = this
         val activity = requireActivity() as AppCompatActivity
-        activity.setTitle(R.string.file_list_title)
-        activity.setSupportActionBar(binding.toolbar)
+        if (panelActive) {
+            activity.setTitle(R.string.file_list_title)
+            activity.setSupportActionBar(binding.toolbar)
+        }
+        // On the first panel, a rightward drag beyond the edge opens the drawer.
+        updatePanelDrawerLockMode()
+        var previousDrawerOffset = 0f
+        var speedUpNextSlide = false
+        binding.drawerLayout?.addDrawerListener(object : DrawerLayout.SimpleDrawerListener() {
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+                if (speedUpNextSlide && slideOffset != previousDrawerOffset) {
+                    speedUpNextSlide = false
+                    speedUpDrawerSettle(drawerView, slideOffset > previousDrawerOffset)
+                }
+                previousDrawerOffset = slideOffset
+                if (slideOffset > 0f) {
+                    binding.drawerLayout?.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+                    (requireActivity() as FileListActivity).hidePanelIndicator()
+                }
+            }
+
+            override fun onDrawerClosed(drawerView: View) {
+                updatePanelDrawerLockMode()
+            }
+
+            override fun onDrawerStateChanged(newState: Int) {
+                speedUpNextSlide = newState == DrawerLayout.STATE_SETTLING
+            }
+        })
         overlayActionMode = OverlayToolbarActionMode(binding.overlayToolbar, binding.toolbar)
         bottomActionMode = PersistentBarLayoutToolbarActionMode(
             binding.persistentBarLayout, binding.bottomBarLayout, binding.bottomToolbar
@@ -242,6 +284,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         binding.swipeRefreshLayout.setOnRefreshListener { this.refresh() }
         layoutManager = GridLayoutManager(activity, 1)
         binding.recyclerView.layoutManager = layoutManager
+        (binding.recyclerView.itemAnimator as? androidx.recyclerview.widget.SimpleItemAnimator)
+            ?.supportsChangeAnimations = false
         adapter = FileListAdapter(this)
         binding.recyclerView.adapter = adapter
         val fastScroller = ThemedFastScroller.create(binding.recyclerView)
@@ -268,19 +312,24 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 }
             }
                 .also { callback ->
+                    navigateUpBackCallback = callback
                     viewModel.breadcrumbLiveData.observe(viewLifecycleOwner) {
-                        callback.isEnabled = viewModel.canNavigateUpBreadcrumb
+                        callback.isEnabled = panelActive && viewModel.canNavigateUpBreadcrumb
                     }
                 }
         )
         addOnBackPressedCallback(overlayActionMode.onBackPressedCallback)
-        addOnBackPressedCallback(SpeedDialViewOnBackPressedCallback(binding.speedDialView))
+        speedDialBackCallback = SpeedDialViewOnBackPressedCallback(binding.speedDialView)
+        addOnBackPressedCallback(speedDialBackCallback!!)
         binding.drawerLayout?.let {
             addOnBackPressedCallback(DrawerLayoutOnBackPressedCallback(it))
         }
 
         if (!viewModel.hasTrail) {
-            var path = argsPath
+            var path = savedInstanceState?.getString("panel_path")?.let {
+                runCatching { Paths.get(java.net.URI.create(it)) }.getOrNull()
+            }
+                ?: argsPath
             val intent = args.intent
             var pickOptions: PickOptions? = null
             when (val action = intent.action) {
@@ -362,9 +411,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         viewModel.pickOptionsLiveData.observe(viewLifecycleOwner) { onPickOptionsChanged(it) }
         viewModel.selectedFilesLiveData.observe(viewLifecycleOwner) { onSelectedFilesChanged(it) }
-        viewModel.pasteStateLiveData.observe(viewLifecycleOwner) { onPasteStateChanged(it) }
+        sharedPasteViewModel.pasteStateLiveData.observe(viewLifecycleOwner) { onPasteStateChanged(it) }
         Settings.FILE_NAME_ELLIPSIZE.observe(viewLifecycleOwner) { onFileNameEllipsizeChanged(it) }
-        viewModel.fileListLiveData.observe(viewLifecycleOwner) { onFileListChanged(it) }
+        observeFileList()
         Settings.FILE_LIST_SHOW_HIDDEN_FILES.observe(viewLifecycleOwner) {
             onShowHiddenFilesChanged(it)
         }
@@ -379,6 +428,49 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         if (!viewModel.isStorageAccessRequested) {
             ensureNotificationPermission()
         }
+    }
+
+    private fun observeFileList() {
+        if (fileListObserved) return
+        fileListObserved = true
+        viewModel.fileListLiveData.observe(viewLifecycleOwner) { state ->
+            onFileListChanged(state)
+            if (!panelActive && state is Success) {
+                viewModel.fileListLiveData.removeObservers(viewLifecycleOwner)
+                fileListObserved = false
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        fileListObserved = false
+        navigateUpBackCallback = null
+        speedDialBackCallback = null
+        super.onDestroyView()
+    }
+
+    fun setPanelActive(active: Boolean) {
+        panelActive = active
+        if (this::binding.isInitialized) updatePanelDrawerLockMode()
+        setMenuVisibility(active)
+        navigateUpBackCallback?.isEnabled = active && viewModel.hasTrail &&
+            viewModel.canNavigateUpBreadcrumb
+        if (this::overlayActionMode.isInitialized) {
+            overlayActionMode.onBackPressedCallback.isEnabled = active && overlayActionMode.isActive
+        }
+        if (!active && view != null) {
+            binding.speedDialView.close()
+            speedDialBackCallback?.isEnabled = false
+        }
+        if (!active && fileListObserved && view != null) {
+            viewModel.fileListLiveData.removeObservers(viewLifecycleOwner)
+            fileListObserved = false
+        }
+        if (active && view != null) observeFileList()
+    }
+
+    fun closePanelDrawer() {
+        binding.drawerLayout?.closeDrawer(GravityCompat.START)
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -446,6 +538,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
+                (requireActivity() as FileListActivity).hidePanelIndicator()
                 binding.drawerLayout?.openDrawer(GravityCompat.START)
                 if (binding.persistentDrawerLayout != null) {
                     Settings.FILE_LIST_PERSISTENT_DRAWER_OPEN.putValue(
@@ -589,6 +682,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private fun onFileListChanged(stateful: Stateful<List<FileItem>>) {
         val files = stateful.value
         val isSearching = viewModel.searchState.isSearching
+        // Directory observers may reload repeatedly while a file grows. Keep the current
+        // rows and subtitle visible until the refreshed metadata is ready.
+        if (stateful is Loading && files != null && !isSearching) return
         when {
             stateful is Failure -> binding.toolbar.setSubtitle(R.string.error)
             stateful is Loading && !isSearching -> binding.toolbar.setSubtitle(R.string.loading)
@@ -873,6 +969,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             val menu = overlayActionMode.menu
             val isAnyFileReadOnly = files.any { it.path.fileSystem.isReadOnly }
             menu.findItem(R.id.action_cut).isVisible = !isAnyFileReadOnly
+            menu.findItem(R.id.action_rename).isVisible =
+                files.size == 1 && !isAnyFileReadOnly
             val areAllFilesArchivePaths = files.all { it.path.isArchivePath }
             menu.findItem(R.id.action_copy)
                 .setIcon(
@@ -927,6 +1025,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 cutFiles(viewModel.selectedFiles)
                 true
             }
+            R.id.action_rename -> {
+                showRenameFileDialog(viewModel.selectedFiles.single())
+                true
+            }
             R.id.action_copy -> {
                 copyFiles(viewModel.selectedFiles)
                 true
@@ -974,12 +1076,12 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun cutFiles(files: FileItemSet) {
-        viewModel.addToPasteState(false, files)
+        sharedPasteViewModel.addToPasteState(false, files)
         viewModel.selectFiles(files, false)
     }
 
     private fun copyFiles(files: FileItemSet) {
-        viewModel.addToPasteState(true, files)
+        sharedPasteViewModel.addToPasteState(true, files)
         viewModel.selectFiles(files, false)
     }
 
@@ -1006,11 +1108,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         name: String,
         format: Int,
         filter: Int,
-        password: String?
+        password: String?,
+        headerEncryption: Boolean
     ) {
         val archiveFile = viewModel.currentPath.resolve(name)
         FileJobService.archive(
-            makePathListForJob(files), archiveFile, format, filter, password, requireContext()
+            makePathListForJob(files), archiveFile, format, filter, password, headerEncryption,
+            requireContext()
         )
         viewModel.selectFiles(files, false)
     }
@@ -1071,7 +1175,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 }
             }
         } else {
-            val pasteState = viewModel.pasteState
+            val pasteState = sharedPasteViewModel.pasteState
             val files = pasteState.files
             if (files.isEmpty()) {
                 if (bottomActionMode.isActive) {
@@ -1160,13 +1264,13 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     private fun onBottomActionModeFinished() {
         val pickOptions = viewModel.pickOptions
         if (pickOptions == null) {
-            viewModel.clearPasteState()
+            sharedPasteViewModel.clearPasteState()
         }
     }
 
     private fun pasteFiles(targetDirectory: Path) {
-        val pasteState = viewModel.pasteState
-        if (viewModel.pasteState.copy) {
+        val pasteState = sharedPasteViewModel.pasteState
+        if (pasteState.copy) {
             FileJobService.copy(
                 makePathListForJob(pasteState.files), targetDirectory, requireContext()
             )
@@ -1175,7 +1279,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 makePathListForJob(pasteState.files), targetDirectory, requireContext()
             )
         }
-        viewModel.clearPasteState()
+        sharedPasteViewModel.clearPasteState()
     }
 
     private fun makePathListForJob(files: FileItemSet): List<Path> =
@@ -1219,8 +1323,22 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             navigateTo(file.listablePath)
             return
         }
+        if (file.mimeType.isAudio && !file.path.isArchivePath &&
+            requireActivity() is FileListActivity) {
+            (requireActivity() as FileListActivity).playAudio(file.path)
+            return
+        }
         openFileWithIntent(file, false)
     }
+
+    fun activatePanel() {
+        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
+        requireActivity().invalidateOptionsMenu()
+    }
+
+    fun audioFiles(): List<Path> = viewModel.fileListStateful.value.orEmpty()
+        .filter { it.mimeType.isAudio && !it.attributes.isDirectory }
+        .map { it.path }
 
     private fun openApk(file: FileItem) {
         if (!file.isListable) {
@@ -1444,6 +1562,57 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     override val currentPath: Path
         get() = viewModel.currentPath
+
+    fun currentPanelPathOrNull(): Path? = if (viewModel.hasTrail) viewModel.currentPath else null
+
+    fun isTouchInBreadcrumb(rawX: Float, rawY: Float): Boolean {
+        if (!this::binding.isInitialized) return false
+        val bounds = android.graphics.Rect()
+        return binding.breadcrumbLayout.getGlobalVisibleRect(bounds) &&
+            bounds.contains(rawX.toInt(), rawY.toInt())
+    }
+
+    fun isPanelDrawerVisible(): Boolean = this::binding.isInitialized &&
+        binding.drawerLayout?.isDrawerVisible(GravityCompat.START) == true
+
+    private fun updatePanelDrawerLockMode() {
+        val drawer = binding.drawerLayout ?: return
+        val allowSwipe = panelActive &&
+            (requireActivity() as FileListActivity).isFirstPanelActive()
+        drawer.setDrawerLockMode(if (allowSwipe) DrawerLayout.LOCK_MODE_UNLOCKED
+            else DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+    }
+
+    fun setPanelDrawerGestureEnabled(enabled: Boolean) {
+        if (enabled) updatePanelDrawerLockMode()
+        else binding.drawerLayout?.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+    }
+
+    private fun speedUpDrawerSettle(drawerView: View, opening: Boolean) {
+        val drawer = binding.drawerLayout ?: return
+        val rightToLeft = androidx.core.view.ViewCompat.getLayoutDirection(drawer) ==
+            androidx.core.view.ViewCompat.LAYOUT_DIRECTION_RTL
+        val targetX = if (rightToLeft) {
+            if (opening) drawer.width - drawerView.width else drawer.width
+        } else {
+            if (opening) 0 else -drawerView.width
+        }
+        val distance = kotlin.math.abs(targetX - drawerView.left)
+        if (distance == 0 || drawerView.width == 0) return
+        try {
+            val field = DrawerLayout::class.java.getDeclaredField(
+                if (rightToLeft) "mRightDragger" else "mLeftDragger")
+            field.isAccessible = true
+            val dragger = field.get(drawer) as ViewDragHelper
+            val duration = (220f * distance / drawerView.width).toInt().coerceIn(80, 220)
+            if (dragger.smoothSlideViewTo(drawerView, targetX, drawerView.top, duration,
+                    PathInterpolator(0.25f, 0.1f, 0.25f, 1f))) {
+                drawer.invalidate()
+            }
+        } catch (_: ReflectiveOperationException) {
+            // Keep the standard DrawerLayout animation if its internals change.
+        }
+    }
 
     override fun navigateToRoot(path: Path) {
         collapseSearchView()

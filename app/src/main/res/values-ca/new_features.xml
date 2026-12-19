@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Restaura les carpetes dels panells</string>
+    <string name="settings_panel_count_title">Panells</string>
+    <string name="file_create_archive_header_encryption">Xifra els noms dels fitxers</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panell</item>
+        <item>2 panells</item>
+        <item>3 panells</item>
+    </string-array>
+    <string name="audio_player_previous">Àudio anterior</string>
+    <string name="audio_player_pause">Pausa</string>
+    <string name="audio_player_play">Reprodueix</string>
+    <string name="audio_player_next">Àudio següent</string>
+</resources>

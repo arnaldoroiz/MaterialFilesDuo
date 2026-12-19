@@ -744,6 +744,16 @@
     <string name="settings_theme_color_title">Theme color</string>
     <string name="settings_theme_color_summary">Color that appears most frequently in the app</string>
     <string name="settings_material_design_3_title">Material Design 3</string>
+    <string name="settings_restore_panel_folders_title">Restore panel folders</string>
+    <string name="settings_panel_count_title">Panels</string>
+    <string name="file_create_archive_header_encryption">Encrypt file names</string>
+    <string name="audio_player_previous">Previous audio</string>
+    <string name="audio_player_pause">Pause</string>
+    <string name="audio_player_play">Play</string>
+    <string name="audio_player_next">Next audio</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panel</item><item>2 panels</item><item>3 panels</item>
+    </string-array>
     <string name="settings_night_mode_title">Night mode</string>
     <string-array name="settings_night_mode_entries">
         <item>Follow system</item>

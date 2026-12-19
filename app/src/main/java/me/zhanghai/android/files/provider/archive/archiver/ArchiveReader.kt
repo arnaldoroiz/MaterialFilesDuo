@@ -35,7 +35,14 @@ object ArchiveReader {
         rootPath: Path
     ): Pair<Map<Path, ReadArchive.Entry>, Map<Path, List<Path>>> {
         val entries = mutableMapOf<Path, ReadArchive.Entry>()
-        val rawEntries = readEntries(file, passwords)
+        val rawEntries = if (file.toString().endsWith(".7z", ignoreCase = true)) {
+            try {
+                readEntries(file, passwords).takeIf { it.isNotEmpty() }
+                    ?: SevenZipArchiveReader.readEntries(file, passwords)
+            } catch (error: me.zhanghai.android.libarchive.ArchiveException) {
+                SevenZipArchiveReader.readEntries(file, passwords)
+            }
+        } else readEntries(file, passwords)
         for (entry in rawEntries) {
             var path = rootPath.resolve(entry.name)
             // Normalize an absolute path to prevent path traversal attack.
@@ -103,6 +110,9 @@ object ArchiveReader {
 
     @Throws(IOException::class)
     fun newInputStream(file: Path, passwords: List<String>, entry: ReadArchive.Entry): InputStream? {
+        if (file.toString().endsWith(".7z", ignoreCase = true) && entry.isEncrypted) {
+            return SevenZipArchiveReader.newInputStream(file, passwords, entry)
+        }
         val charset = archiveFileNameCharset
         val (archive, closeable) = openArchive(file, passwords)
         var successful = false

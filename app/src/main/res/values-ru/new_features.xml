@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Восстановить папки панелей</string>
+    <string name="settings_panel_count_title">Панели</string>
+    <string name="file_create_archive_header_encryption">Шифровать имена файлов</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 панель</item>
+        <item>2 панели</item>
+        <item>3 панели</item>
+    </string-array>
+    <string name="audio_player_previous">Предыдущий аудиофайл</string>
+    <string name="audio_player_pause">Пауза</string>
+    <string name="audio_player_play">Воспроизвести</string>
+    <string name="audio_player_next">Следующий аудиофайл</string>
+</resources>

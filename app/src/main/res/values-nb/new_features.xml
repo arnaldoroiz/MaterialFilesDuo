@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Gjenopprett mapper i panelene</string>
+    <string name="settings_panel_count_title">Paneler</string>
+    <string name="file_create_archive_header_encryption">Krypter filnavn</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panel</item>
+        <item>2 paneler</item>
+        <item>3 paneler</item>
+    </string-array>
+    <string name="audio_player_previous">Forrige lydfil</string>
+    <string name="audio_player_pause">Pause</string>
+    <string name="audio_player_play">Spill av</string>
+    <string name="audio_player_next">Neste lydfil</string>
+</resources>

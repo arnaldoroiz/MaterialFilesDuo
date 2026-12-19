@@ -613,10 +613,30 @@ class ArchiveFileJob(
     private val archiveFile: Path,
     private val format: Int,
     private val filter: Int,
-    private val password: String?
+    private val password: String?,
+    private val headerEncryption: Boolean
 ) : FileJob() {
     @Throws(IOException::class)
     override fun run() {
+        if (format == me.zhanghai.android.libarchive.Archive.FORMAT_7ZIP) {
+            val scanInfo = scan(sources, R.plurals.file_job_archive_scan_notification_title_format)
+            val transferInfo = TransferInfo(scanInfo, archiveFile)
+            postArchiveNotification(transferInfo, sources.firstOrNull() ?: archiveFile)
+            try {
+                var lastCompleted = 0L
+                SevenZipEncryptedArchive.create(sources, archiveFile, password, headerEncryption) {
+                    completed ->
+                    if (completed > lastCompleted) {
+                        transferInfo.addToTransferredSize(completed - lastCompleted)
+                        lastCompleted = completed
+                        postArchiveNotification(transferInfo, sources.firstOrNull() ?: archiveFile)
+                    }
+                }
+            } catch (error: LinkageError) {
+                throw IOException("7z library could not be loaded", error)
+            }
+            return
+        }
         val scanInfo = scan(sources, R.plurals.file_job_archive_scan_notification_title_format)
         val channel = archiveFile.newByteChannel(
             StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE
@@ -734,13 +754,18 @@ class CopyFileJob(private val sources: List<Path>, private val targetDirectory: 
     @Throws(IOException::class)
     override fun run() {
         val isExtract = sources.all { it.isArchivePath }
-        val scanInfo = scan(
-            sources, if (isExtract) {
-                R.plurals.file_job_extract_scan_notification_title_format
-            } else {
-                R.plurals.file_job_copy_scan_notification_title_format
+        var scanInfo: ScanInfo? = null
+        while (scanInfo == null) {
+            try {
+                scanInfo = scan(sources, if (isExtract) {
+                    R.plurals.file_job_extract_scan_notification_title_format
+                } else {
+                    R.plurals.file_job_copy_scan_notification_title_format
+                })
+            } catch (e: UserActionRequiredException) {
+                if (!showUserAction(e)) throw InterruptedIOException()
             }
-        )
+        }
         val transferInfo = TransferInfo(scanInfo, targetDirectory)
         val actionAllInfo = ActionAllInfo()
         for (source in sources) {

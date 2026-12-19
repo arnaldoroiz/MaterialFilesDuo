@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Restaurar os cartafoles dos paneis</string>
+    <string name="settings_panel_count_title">Paneis</string>
+    <string name="file_create_archive_header_encryption">Cifrar os nomes dos ficheiros</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panel</item>
+        <item>2 paneis</item>
+        <item>3 paneis</item>
+    </string-array>
+    <string name="audio_player_previous">Audio anterior</string>
+    <string name="audio_player_pause">Pausar</string>
+    <string name="audio_player_play">Reproducir</string>
+    <string name="audio_player_next">Audio seguinte</string>
+</resources>

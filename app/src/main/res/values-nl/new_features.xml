@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Mappen van panelen herstellen</string>
+    <string name="settings_panel_count_title">Panelen</string>
+    <string name="file_create_archive_header_encryption">Bestandsnamen versleutelen</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 paneel</item>
+        <item>2 panelen</item>
+        <item>3 panelen</item>
+    </string-array>
+    <string name="audio_player_previous">Vorig audiobestand</string>
+    <string name="audio_player_pause">Pauzeren</string>
+    <string name="audio_player_play">Afspelen</string>
+    <string name="audio_player_next">Volgend audiobestand</string>
+</resources>

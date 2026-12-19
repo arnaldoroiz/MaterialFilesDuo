@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Възстановяване на папките в панелите</string>
+    <string name="settings_panel_count_title">Панели</string>
+    <string name="file_create_archive_header_encryption">Шифроване на имената на файловете</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 панел</item>
+        <item>2 панела</item>
+        <item>3 панела</item>
+    </string-array>
+    <string name="audio_player_previous">Предишен аудиофайл</string>
+    <string name="audio_player_pause">Пауза</string>
+    <string name="audio_player_play">Възпроизвеждане</string>
+    <string name="audio_player_next">Следващ аудиофайл</string>
+</resources>

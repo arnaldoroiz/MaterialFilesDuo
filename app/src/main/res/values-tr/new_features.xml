@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Panel klasörlerini geri yükle</string>
+    <string name="settings_panel_count_title">Paneller</string>
+    <string name="file_create_archive_header_encryption">Dosya adlarını şifrele</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panel</item>
+        <item>2 panel</item>
+        <item>3 panel</item>
+    </string-array>
+    <string name="audio_player_previous">Önceki ses dosyası</string>
+    <string name="audio_player_pause">Duraklat</string>
+    <string name="audio_player_play">Oynat</string>
+    <string name="audio_player_next">Sonraki ses dosyası</string>
+</resources>

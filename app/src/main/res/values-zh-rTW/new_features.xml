@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">還原面板資料夾</string>
+    <string name="settings_panel_count_title">面板</string>
+    <string name="file_create_archive_header_encryption">加密檔案名稱</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 個面板</item>
+        <item>2 個面板</item>
+        <item>3 個面板</item>
+    </string-array>
+    <string name="audio_player_previous">上一個音訊</string>
+    <string name="audio_player_pause">暫停</string>
+    <string name="audio_player_play">播放</string>
+    <string name="audio_player_next">下一個音訊</string>
+</resources>

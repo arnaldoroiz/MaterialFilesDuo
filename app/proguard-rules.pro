@@ -55,3 +55,9 @@
 
 # SMBJ-RPC
 -dontwarn java.rmi.UnmarshalException
+-keep class net.sf.sevenzipjbinding.** { *; }
+# Drawer settling duration is tuned through these AndroidX fields.
+-keepclassmembers class androidx.drawerlayout.widget.DrawerLayout {
+    androidx.customview.widget.ViewDragHelper mLeftDragger;
+    androidx.customview.widget.ViewDragHelper mRightDragger;
+}

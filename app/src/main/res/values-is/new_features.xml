@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Endurheimta möppur spjalda</string>
+    <string name="settings_panel_count_title">Spjöld</string>
+    <string name="file_create_archive_header_encryption">Dulkóða skráarnöfn</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 spjald</item>
+        <item>2 spjöld</item>
+        <item>3 spjöld</item>
+    </string-array>
+    <string name="audio_player_previous">Fyrri hljóðskrá</string>
+    <string name="audio_player_pause">Gera hlé</string>
+    <string name="audio_player_play">Spila</string>
+    <string name="audio_player_next">Næsta hljóðskrá</string>
+</resources>

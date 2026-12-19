@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Restabilește dosarele panourilor</string>
+    <string name="settings_panel_count_title">Panouri</string>
+    <string name="file_create_archive_header_encryption">Criptează numele fișierelor</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panou</item>
+        <item>2 panouri</item>
+        <item>3 panouri</item>
+    </string-array>
+    <string name="audio_player_previous">Fișier audio anterior</string>
+    <string name="audio_player_pause">Pauză</string>
+    <string name="audio_player_play">Redă</string>
+    <string name="audio_player_next">Fișier audio următor</string>
+</resources>

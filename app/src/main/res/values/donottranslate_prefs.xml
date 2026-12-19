@@ -38,6 +38,13 @@
     <string name="pref_default_value_theme_color">0</string>
     <string name="pref_key_material_design_3">key_material_design_3</string>
     <bool name="pref_default_value_material_design_3">false</bool>
+    <string name="pref_key_restore_panel_folders">key_restore_panel_folders</string>
+    <bool name="pref_default_value_restore_panel_folders">true</bool>
+    <string name="pref_key_panel_count">key_panel_count</string>
+    <string name="pref_default_value_panel_count">2</string>
+    <string-array name="pref_entry_values_panel_count">
+        <item>1</item><item>2</item><item>3</item>
+    </string-array>
     <string name="pref_key_night_mode">key_night_mode</string>
     <string name="pref_default_value_night_mode">0</string>
     <string-array name="pref_entry_values_night_mode">

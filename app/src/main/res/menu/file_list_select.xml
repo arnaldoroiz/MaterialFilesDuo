@@ -23,15 +23,22 @@
         android:id="@+id/action_copy"
         android:alphabeticShortcut="c"
         android:icon="@drawable/copy_icon_control_normal_24dp"
-        android:orderInCategory="100"
+        android:orderInCategory="101"
         android:title="@string/copy"
         app:showAsAction="always" />
 
     <item
         android:id="@+id/action_delete"
         android:icon="@drawable/delete_icon_control_normal_24dp"
-        android:orderInCategory="100"
+        android:orderInCategory="102"
         android:title="@string/delete"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_rename"
+        android:icon="@drawable/rename_icon_control_normal_24dp"
+        android:orderInCategory="98"
+        android:title="@string/rename"
         app:showAsAction="always" />
 
     <item
@@ -55,7 +62,8 @@
     <item
         android:id="@+id/action_select_all"
         android:alphabeticShortcut="a"
-        android:orderInCategory="100"
+        android:icon="@drawable/select_all_icon_control_normal_24dp"
+        android:orderInCategory="99"
         android:title="@string/select_all"
-        app:showAsAction="never" />
+        app:showAsAction="always" />
 </menu>

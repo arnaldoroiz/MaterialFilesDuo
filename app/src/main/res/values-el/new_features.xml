@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Επαναφορά φακέλων πλαισίων</string>
+    <string name="settings_panel_count_title">Πλαίσια</string>
+    <string name="file_create_archive_header_encryption">Κρυπτογράφηση ονομάτων αρχείων</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 πλαίσιο</item>
+        <item>2 πλαίσια</item>
+        <item>3 πλαίσια</item>
+    </string-array>
+    <string name="audio_player_previous">Προηγούμενο αρχείο ήχου</string>
+    <string name="audio_player_pause">Παύση</string>
+    <string name="audio_player_play">Αναπαραγωγή</string>
+    <string name="audio_player_next">Επόμενο αρχείο ήχου</string>
+</resources>

@@ -57,6 +57,19 @@
 
     <PreferenceCategory android:title="@string/settings_behavior_title">
 
+        <SwitchPreferenceCompat
+            android:key="@string/pref_key_restore_panel_folders"
+            android:title="@string/settings_restore_panel_folders_title"
+            android:defaultValue="@bool/pref_default_value_restore_panel_folders" />
+
+        <rikka.preference.SimpleMenuPreference
+            android:key="@string/pref_key_panel_count"
+            android:title="@string/settings_panel_count_title"
+            android:defaultValue="@string/pref_default_value_panel_count"
+            android:entries="@array/settings_panel_count_entries"
+            android:entryValues="@array/pref_entry_values_panel_count"
+            app:useSimpleSummaryProvider="true" />
+
         <me.zhanghai.android.files.settings.DefaultDirectoryPreference
             android:key="@string/pref_key_file_list_default_directory"
             android:title="@string/settings_default_directory_title"

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">패널 폴더 복원</string>
+    <string name="settings_panel_count_title">패널</string>
+    <string name="file_create_archive_header_encryption">파일 이름 암호화</string>
+    <string-array name="settings_panel_count_entries">
+        <item>패널 1개</item>
+        <item>패널 2개</item>
+        <item>패널 3개</item>
+    </string-array>
+    <string name="audio_player_previous">이전 오디오</string>
+    <string name="audio_player_pause">일시중지</string>
+    <string name="audio_player_play">재생</string>
+    <string name="audio_player_next">다음 오디오</string>
+</resources>

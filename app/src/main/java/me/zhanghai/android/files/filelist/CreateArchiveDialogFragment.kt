@@ -78,12 +78,15 @@ class CreateArchiveDialogFragment : FileNameDialogFragment() {
     private val isPasswordSupported: Boolean
         get() = when (val checkedId = binding.typeGroup.checkedRadioButtonId) {
             R.id.zipRadio -> true
-            R.id.tarXzRadio, R.id.sevenZRadio -> false
+            R.id.sevenZRadio -> true
+            R.id.tarXzRadio -> false
             else -> throw AssertionError(checkedId)
         }
 
     private fun updatePasswordLayoutVisibility() {
         binding.passwordLayout.isGone = !isPasswordSupported
+        binding.headerEncryptionCheck.isGone =
+            binding.typeGroup.checkedRadioButtonId != R.id.sevenZRadio
     }
 
     override fun onOk(name: String) {
@@ -98,7 +101,8 @@ class CreateArchiveDialogFragment : FileNameDialogFragment() {
         } else {
             null
         }
-        listener.archive(args.files, name, format, filter, password)
+        listener.archive(args.files, name, format, filter, password,
+            password != null && binding.headerEncryptionCheck.isChecked)
     }
 
     companion object {
@@ -116,7 +120,8 @@ class CreateArchiveDialogFragment : FileNameDialogFragment() {
         nameEdit: EditText,
         val typeGroup: RadioGroup,
         val passwordLayout: TextInputLayout,
-        val passwordEdit: TextInputEditText
+        val passwordEdit: TextInputEditText,
+        val headerEncryptionCheck: android.widget.CheckBox
     ) : NameDialogFragment.Binding(root, nameLayout, nameEdit) {
         companion object {
             fun inflate(inflater: LayoutInflater): Binding {
@@ -125,13 +130,14 @@ class CreateArchiveDialogFragment : FileNameDialogFragment() {
                 val nameBinding = NameDialogNameIncludeBinding.bind(bindingRoot)
                 return Binding(
                     bindingRoot, nameBinding.nameLayout, nameBinding.nameEdit, binding.typeGroup,
-                    binding.passwordLayout, binding.passwordEdit
+                    binding.passwordLayout, binding.passwordEdit, binding.headerEncryptionCheck
                 )
             }
         }
     }
 
     interface Listener : FileNameDialogFragment.Listener {
-        fun archive(files: FileItemSet, name: String, format: Int, filter: Int, password: String?)
+        fun archive(files: FileItemSet, name: String, format: Int, filter: Int, password: String?,
+            headerEncryption: Boolean)
     }
 }

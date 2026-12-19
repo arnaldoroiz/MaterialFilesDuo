@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Palauta paneelien kansiot</string>
+    <string name="settings_panel_count_title">Paneelit</string>
+    <string name="file_create_archive_header_encryption">Salaa tiedostojen nimet</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 paneeli</item>
+        <item>2 paneelia</item>
+        <item>3 paneelia</item>
+    </string-array>
+    <string name="audio_player_previous">Edellinen äänitiedosto</string>
+    <string name="audio_player_pause">Keskeytä</string>
+    <string name="audio_player_play">Toista</string>
+    <string name="audio_player_next">Seuraava äänitiedosto</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Ordner der Bereiche wiederherstellen</string>
+    <string name="settings_panel_count_title">Bereiche</string>
+    <string name="file_create_archive_header_encryption">Dateinamen verschlüsseln</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 Bereich</item>
+        <item>2 Bereiche</item>
+        <item>3 Bereiche</item>
+    </string-array>
+    <string name="audio_player_previous">Vorherige Audiodatei</string>
+    <string name="audio_player_pause">Pause</string>
+    <string name="audio_player_play">Abspielen</string>
+    <string name="audio_player_next">Nächste Audiodatei</string>
+</resources>

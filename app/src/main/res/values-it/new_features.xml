@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Ripristina le cartelle dei pannelli</string>
+    <string name="settings_panel_count_title">Pannelli</string>
+    <string name="file_create_archive_header_encryption">Crittografa i nomi dei file</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 pannello</item>
+        <item>2 pannelli</item>
+        <item>3 pannelli</item>
+    </string-array>
+    <string name="audio_player_previous">Audio precedente</string>
+    <string name="audio_player_pause">Pausa</string>
+    <string name="audio_player_play">Riproduci</string>
+    <string name="audio_player_next">Audio successivo</string>
+</resources>

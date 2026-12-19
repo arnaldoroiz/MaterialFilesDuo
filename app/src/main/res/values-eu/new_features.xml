@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Berrezarri paneletako karpetak</string>
+    <string name="settings_panel_count_title">Panelak</string>
+    <string name="file_create_archive_header_encryption">Enkriptatu fitxategien izenak</string>
+    <string-array name="settings_panel_count_entries">
+        <item>Panel 1</item>
+        <item>2 panel</item>
+        <item>3 panel</item>
+    </string-array>
+    <string name="audio_player_previous">Aurreko audioa</string>
+    <string name="audio_player_pause">Pausatu</string>
+    <string name="audio_player_play">Erreproduzitu</string>
+    <string name="audio_player_next">Hurrengo audioa</string>
+</resources>

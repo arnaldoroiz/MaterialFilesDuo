@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">استعادة مجلدات اللوحات</string>
+    <string name="settings_panel_count_title">اللوحات</string>
+    <string name="file_create_archive_header_encryption">تشفير أسماء الملفات</string>
+    <string-array name="settings_panel_count_entries">
+        <item>لوحة واحدة</item>
+        <item>لوحتان</item>
+        <item>3 لوحات</item>
+    </string-array>
+    <string name="audio_player_previous">الصوت السابق</string>
+    <string name="audio_player_pause">إيقاف مؤقت</string>
+    <string name="audio_player_play">تشغيل</string>
+    <string name="audio_player_next">الصوت التالي</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_restore_panel_folders_title">Panelek mappáinak visszaállítása</string>
+    <string name="settings_panel_count_title">Panelek</string>
+    <string name="file_create_archive_header_encryption">Fájlnevek titkosítása</string>
+    <string-array name="settings_panel_count_entries">
+        <item>1 panel</item>
+        <item>2 panel</item>
+        <item>3 panel</item>
+    </string-array>
+    <string name="audio_player_previous">Előző hangfájl</string>
+    <string name="audio_player_pause">Szünet</string>
+    <string name="audio_player_play">Lejátszás</string>
+    <string name="audio_player_next">Következő hangfájl</string>
+</resources>

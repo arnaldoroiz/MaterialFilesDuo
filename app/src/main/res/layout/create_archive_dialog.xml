@@ -82,6 +82,14 @@
                     android:layout_height="wrap_content"
                     android:inputType="textPassword" />
             </com.google.android.material.textfield.TextInputLayout>
+            <CheckBox
+                android:id="@+id/headerEncryptionCheck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="?dialogPreferredPadding"
+                android:layout_marginEnd="?dialogPreferredPadding"
+                android:layout_marginTop="8dp"
+                android:text="@string/file_create_archive_header_encryption" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </FrameLayout>
