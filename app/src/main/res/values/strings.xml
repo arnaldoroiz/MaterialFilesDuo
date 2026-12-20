@@ -876,4 +876,6 @@
         <item quantity="one">Imported %d server</item>
         <item quantity="other">Imported %d servers</item>
     </plurals>
+    <string name="hidden_folder_media_marker_create_failed">Couldn’t hide media in this folder</string>
+    <string name="hidden_folder_media_marker_remove_failed">Couldn’t remove this folder’s media exclusion</string>
 </resources>

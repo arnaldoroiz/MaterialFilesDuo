@@ -9,7 +9,6 @@ import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Bundle
 import android.view.WindowManager
-import android.view.ViewGroup
 import android.widget.GridLayout
 import android.view.Gravity
 import android.widget.ImageButton
@@ -106,25 +105,15 @@ class EditBookmarkDirectoryDialogFragment : AppCompatDialogFragment() {
     private fun chooseIcon() {
         val context = requireContext()
         val size = (56 * resources.displayMetrics.density).toInt()
-        val grid = GridLayout(context).apply {
-            columnCount = 5
-            alignmentMode = GridLayout.ALIGN_BOUNDS
-            useDefaultMargins = false
-            setPadding(8, 8, 8, 8)
-        }
-        val scroll = ScrollView(context).apply {
-            addView(grid, ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT))
-            grid.layoutParams = (grid.layoutParams as android.widget.FrameLayout.LayoutParams).apply {
-                gravity = Gravity.CENTER_HORIZONTAL
-            }
-        }
+        val scroll = context.layoutInflater.inflate(R.layout.bookmark_icon_picker, null)
+            as ScrollView
+        val grid = scroll.findViewById<GridLayout>(R.id.iconGrid)
         val picker = MaterialAlertDialogBuilder(context)
             .setTitle(R.string.navigation_bookmark_choose_icon)
             .setView(scroll)
             .setNegativeButton(android.R.string.cancel, null)
             .create()
-        BookmarkIcons.options.forEach { (name, iconRes) ->
+        BookmarkIcons.options.entries.forEachIndexed { index, (name, iconRes) ->
             val button = ImageButton(context).apply {
                 setImageResource(iconRes)
                 imageTintList = binding.iconButton.imageTintList
@@ -136,7 +125,13 @@ class EditBookmarkDirectoryDialogFragment : AppCompatDialogFragment() {
                     picker.dismiss()
                 }
             }
-            grid.addView(button, ViewGroup.LayoutParams(size, size))
+            grid.addView(button, GridLayout.LayoutParams(
+                GridLayout.spec(index / 5), GridLayout.spec(index % 5, 1f)
+            ).apply {
+                width = 0
+                height = size
+                setGravity(Gravity.FILL_HORIZONTAL or Gravity.CENTER_VERTICAL)
+            })
         }
         picker.show()
     }

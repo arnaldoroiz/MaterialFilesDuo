@@ -21,12 +21,83 @@ import me.zhanghai.android.files.provider.root.isRunningAsRoot
 import me.zhanghai.android.files.util.lazyReflectedMethod
 import java.io.File
 import java.io.IOException
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /*
  * @see com.android.internal.content.FileSystemProvider
  * @see com.android.providers.media.scan.ModernMediaScanner.java
  */
 object MediaScanner {
+    fun hasIndexedMedia(directory: File): Boolean = indexedMediaPaths(directory).isNotEmpty()
+
+    /** Reconcile existing gallery entries after a directory receives .nomedia. */
+    fun rescanHiddenDirectory(directory: File): Boolean {
+        if (isRunningAsRoot) return true
+        val canonicalDirectory = directory.canonicalFile
+        if (!File(canonicalDirectory, MediaStore.MEDIA_IGNORE_FILENAME).isFile) {
+            throw IOException("Missing .nomedia in $canonicalDirectory")
+        }
+        // MediaProvider's scan_file call finishes before it returns. A fire-and-forget
+        // MediaScannerConnection scan can leave old gallery entries in place when we
+        // record the folder as refreshed before the scan has actually finished.
+        scanAndWait(canonicalDirectory)
+        if (indexedMediaPaths(canonicalDirectory).isEmpty()) return true
+        // Some providers do not reconcile old rows on a directory scan. Request a
+        // synchronous scan of only those old rows, without touching the real files.
+        indexedMediaPaths(canonicalDirectory).forEach { path -> scanAndWait(File(path)) }
+        return indexedMediaPaths(canonicalDirectory).isEmpty()
+    }
+
+    private fun scanAndWait(file: File) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                contentResolver.call(MediaStore.AUTHORITY, "scan_file", file.path, null)
+                return
+            } catch (_: UnsupportedOperationException) {
+                // Some device providers do not expose the synchronous call.
+            }
+        }
+        val completed = CountDownLatch(1)
+        MediaScannerConnection.scanFile(application, arrayOf(file.path), null) { _, _ ->
+            completed.countDown()
+        }
+        if (!completed.await(20, TimeUnit.SECONDS)) {
+            throw IOException("Media scan timed out for $file")
+        }
+    }
+
+    private fun indexedMediaPaths(directory: File): List<String> {
+        val prefix = directory.canonicalPath.trimEnd('/') + "/"
+        val volume = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            MediaStore.VOLUME_EXTERNAL
+        } else {
+            "external"
+        }
+        val column = MediaStore.MediaColumns.DATA
+        val mediaType = MediaStore.Files.FileColumns.MEDIA_TYPE
+        val selection = "$column LIKE ? AND $mediaType IN (?, ?, ?)"
+        val arguments = arrayOf(
+            "$prefix%",
+            MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE.toString(),
+            MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO.toString(),
+            MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO.toString()
+        )
+        val paths = mutableListOf<String>()
+        val cursor = contentResolver.query(
+            MediaStore.Files.getContentUri(volume), arrayOf(column), selection, arguments, null
+        ) ?: throw IOException("MediaStore query returned no cursor")
+        cursor.use {
+            val index = cursor.getColumnIndexOrThrow(column)
+            while (cursor.moveToNext()) {
+                val path = cursor.getString(index) ?: continue
+                // LIKE treats % and _ in a folder name as wildcards; verify the real prefix.
+                if (path.startsWith(prefix)) paths += path
+            }
+        }
+        return paths
+    }
+
     fun scan(file: File, isDeleted: Boolean = false) {
         if (isRunningAsRoot) {
             return

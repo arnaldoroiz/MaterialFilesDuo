@@ -48,10 +48,14 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.commit
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.leinardi.android.speeddial.SpeedDialView
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java8.nio.file.Path
 import java8.nio.file.Paths
 import kotlin.math.roundToInt
@@ -74,7 +78,6 @@ import me.zhanghai.android.files.file.asMimeTypeOrNull
 import me.zhanghai.android.files.file.extension
 import me.zhanghai.android.files.file.fileProviderUri
 import me.zhanghai.android.files.file.isApk
-import me.zhanghai.android.files.file.isImage
 import me.zhanghai.android.files.file.isAudio
 import me.zhanghai.android.files.filejob.FileJobService
 import me.zhanghai.android.files.filelist.FileSortOptions.By
@@ -1365,6 +1368,12 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             openApk(file)
             return
         }
+        if (file.mimeType.type == "image") {
+            val intent = Intent(requireContext(), ImageViewerActivity::class.java)
+            maybeAddImageViewerActivityExtras(intent, file.path, file.mimeType)
+            startActivitySafe(intent)
+            return
+        }
         if (file.isListable) {
             navigateTo(file.listablePath)
             return
@@ -1426,8 +1435,16 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     override fun hideFolder(file: FileItem) {
-        me.zhanghai.android.files.navigation.HiddenFolders.add(file.path)
-        updateAdapterFileList()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching { me.zhanghai.android.files.navigation.HiddenFolders.add(file.path) }
+            }
+            if (result.isSuccess) {
+                updateAdapterFileList()
+            } else {
+                requireContext().showToast(R.string.hidden_folder_media_marker_create_failed)
+            }
+        }
     }
 
     private fun openFileWithIntent(file: FileItem, withChooser: Boolean) {
@@ -1459,7 +1476,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun maybeAddImageViewerActivityExtras(intent: Intent, path: Path, mimeType: MimeType) {
-        if (!mimeType.isImage) {
+        if (mimeType.type != "image") {
             return
         }
         var paths = mutableListOf<Path>()
@@ -1467,13 +1484,14 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         for (index in 0..<adapter.itemCount) {
             val file = adapter.getItem(index)
             val filePath = file.path
-            if (file.mimeType.isImage || filePath == path) {
+            if (file.mimeType.type == "image" || filePath == path) {
                 paths.add(filePath)
             }
         }
         var position = paths.indexOf(path)
         if (position == -1) {
-            return
+            paths = mutableListOf(path)
+            position = 0
         }
         // HACK: Don't send too many paths to avoid TransactionTooLargeException.
         if (paths.size > IMAGE_VIEWER_ACTIVITY_PATH_LIST_SIZE_MAX) {

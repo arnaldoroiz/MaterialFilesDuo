@@ -10,9 +10,13 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java8.nio.file.Path
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.AppActivity
+import me.zhanghai.android.files.util.showToast
 import me.zhanghai.android.files.databinding.TrashActivityBinding
 
 class HiddenFoldersActivity : AppActivity() {
@@ -33,7 +37,9 @@ class HiddenFoldersActivity : AppActivity() {
                 finish()
             },
             onUnhide = { path ->
-                HiddenFolders.remove(path)
+                if (!HiddenFolders.remove(path)) {
+                    showToast(R.string.hidden_folder_media_marker_remove_failed)
+                }
                 load()
             }
         )
@@ -44,6 +50,7 @@ class HiddenFoldersActivity : AppActivity() {
     override fun onResume() {
         super.onResume()
         load()
+        lifecycleScope.launch(Dispatchers.IO) { HiddenFolders.ensureMediaExcluded() }
     }
 
     private fun load() {

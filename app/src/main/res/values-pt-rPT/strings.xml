@@ -756,4 +756,6 @@
         <item quantity="one">%d servidor importado</item>
         <item quantity="other">%d servidores importados</item>
     </plurals>
+    <string name="hidden_folder_media_marker_create_failed">Não foi possível ocultar os ficheiros multimédia desta pasta</string>
+    <string name="hidden_folder_media_marker_remove_failed">Não foi possível remover a exclusão de multimédia desta pasta</string>
 </resources>
