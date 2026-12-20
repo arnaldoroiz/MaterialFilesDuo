@@ -33,3 +33,21 @@ The trash implementation and several menu icons were adapted from [Matriarch](ht
 The network scanning and storage improvements were informed by [VFiles](https://github.com/Victor-root/VFiles). The server encryption, import/export flow, and SMB write buffering were adapted from [Kiln Files](https://github.com/tonival94/KilnFiles), both GPL-3.0-or-later forks.
 
 Download this fork's APKs from [MaterialFilesDuo Releases](https://github.com/arnaldoroiz/MaterialFilesDuo/releases). They are signed separately from the official builds. For the original app, see [Hai Zhang's releases](https://github.com/zhanghai/MaterialFiles/releases).
+
+## License
+
+    Copyright (C) 2018 Hai Zhang
+    Copyright (C) 2026 dorak4i
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
