@@ -6,8 +6,6 @@ When I switched from Solid Explorer to [Material Files](https://github.com/zhang
 
 I used third-party apps to make up for those missing features, but I never stopped using Material Files. I've always loved how simple it is.
 
-I used GPT Codex to add some of the features I'd been missing, and the result turned out even better than I expected.
-
 ## New features
 
 - Dual-pane mode, with the option to use up to three panes.
@@ -21,8 +19,6 @@ I used GPT Codex to add some of the features I'd been missing, and the result tu
 - A few quality-of-life improvements to make the app feel even secure and smoother.
 
 Some of these features are optional and can be customized in the app's settings.
-
-This is a personal project, built to suit my own needs. I'm not trying to promote myself, and I'm not even sure whether the original project's author would be comfortable with me vibe-coding on top of their work.
 
 I only decided to share it in case these features might be useful to others, too. If you try the app, feel free to report bugs or suggest features you think are missing; I might add them. If you're a Material Files fan like me, I hope you enjoy it.
 
