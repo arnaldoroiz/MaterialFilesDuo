@@ -11,15 +11,14 @@ I used GPT Codex to add some of the features I'd been missing, and the result tu
 ## New features
 
 - Dual-pane mode, with the option to use up to three panes.
-- An option to remember the folder in each pane when you close and reopen the app.
+- Remember the folder in each pane when you close and reopen the app.
 - Play audio and music files right in the app.
 - Create and extract password-protected `.7z` archives, with optional encryption of file names when creating them.
-- New actions when you select a file or folder: **Select all** and **Rename**.
-- An optional trash with restore, permanent deletion, and automatic cleanup after a chosen period.
-- Custom paths and visibility settings for the standard folders in the navigation drawer, including Screenshots.
-- Built-in icon choices for bookmarks and a private list of folders hidden from the regular file view.
-- Open folders from the breadcrumb trail or a folder's menu in the adjacent pane, and see icons beside menu actions.
-- A few small quality-of-life improvements to make the app feel even smoother.
+- An optional trash bin with restore, permanent deletion, and automatic cleanup after a chosen period.
+- Custom paths and visibility settings for the standard folders in the navigation drawer.
+- Built-in icon choices for bookmarks folders.
+- Private hide folders from management, touch "About" menu by 3s to reveal them;
+- A few quality-of-life improvements to make the app feel even secure and smoother.
 
 Some of these features are optional and can be customized in the app's settings.
 
