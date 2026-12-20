@@ -51,8 +51,6 @@ jobs:
           chmod +x ./gradlew
           ./gradlew assembleRelease \
             -Pkotlin.compiler.execution.strategy=in-process \
-            -x :app:uploadCrashlyticsMappingFileRelease \
-            -x :app:uploadCrashlyticsSymbolFileRelease \
             --no-daemon
           cp app/build/outputs/apk/release/app-release.apk MaterialFilesDuo.apk
 
@@ -66,4 +64,3 @@ jobs:
           name: MaterialFilesDuo ${{ inputs.tag || github.ref_name }}
           files: MaterialFilesDuo.apk
           generate_release_notes: true
-

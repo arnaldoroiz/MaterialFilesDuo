@@ -295,7 +295,6 @@
     <string name="file_list_action_sort_order_ascending">Hækkandi</string>
     <string name="file_list_action_sort_directories_first">Möppur fyrst</string>
     <string name="file_list_action_view_sort_path_specific">Aðeins í þessari möppu</string>
-    <string name="file_list_action_new_task">Nýr gluggi</string>
     <string name="file_list_action_navigate_up">Fara upp</string>
     <string name="file_list_action_navigate_to">Fara í</string>
     <string name="file_list_action_show_hidden_files">Birta faldar skrár</string>
@@ -303,7 +302,7 @@
     <string name="file_list_action_open_in_terminal">Opna í skjáhermi</string>
     <string name="file_list_action_add_bookmark">Bæta við bókamerki</string>
     <string name="file_list_action_create_shortcut">Útbúa flýtileið</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Opna í nýjum glugga</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Opna í nýju spjaldi</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Skráarheiti</string>
     <string name="file_list_open_current_directory_format">Velja “%1$s”</string>
@@ -675,4 +674,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Fylgjast með á GitHub</string>
     <string name="about_author_twitter_title">Fylgjast með á Twitter</string>
+    <string name="navigation_trash">Rusl</string>
+    <string name="settings_trash_enabled_title">Nota rusl</string>
+    <string name="settings_standard_directory_path_title">Slóð möppu</string>
+    <string name="navigation_bookmark_choose_icon">Velja tákn</string>
+    <string name="trash_action_empty">Tæma rusl</string>
+    <string name="trash_action_restore">Endurheimta</string>
+    <string name="trash_action_delete">Eyða varanlega</string>
+    <string name="about_fork_author_title">Höfundur afleggjara</string>
+    <string name="about_original_project">Upprunalega Material Files eftir Hai Zhang</string>
+    <string name="trash_title">Rusl</string>
+    <string name="trash_move_button">Færa í ruslið</string>
+    <string name="trash_empty">Ruslið er tómt</string>
+    <string name="settings_trash_retention_title">Tæma ruslið eftir</string>
+    <string name="trash_item_summary_format">Frá %1$s; Eytt út %2$s</string>
+    <string name="trash_empty_confirm">Eytt öllu í ruslinu varanlega? Ekki er hægt að afturkalla þetta.</string>
+    <string name="trash_restore_failed_format">Ekki tókst að endurheimta: %1$s</string>
+    <string name="about_fork_author_github">Höfundur afgreiningar á GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo er sjálfstæð afgreining og er ekki tengd eða studd af Hai Zhang eða upprunalega Material Files-verkefninu.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Færði %d atriði í ruslið</item>
+        <item quantity="other">Færði %d atriði í ruslið</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Eyða %d atriði varanlega? Ekki er hægt að afturkalla þetta.</item>
+        <item quantity="other">Eyða %d atriðum varanlega? Ekki er hægt að afturkalla þetta.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Endurheimt %d atriði</item>
+        <item quantity="other">Endurheimt %d atriði</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Aldrei (aðeins handvirkt)</item>
+        <item>7 dagar</item>
+        <item>14 dagar</item>
+        <item>30 dagar</item>
+        <item>45 dagar</item>
+        <item>90 dagar</item>
+        <item>180 dagar</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Nýtt spjald</string>
+    <string name="file_item_action_hide_folder">Fela</string>
+    <string name="hidden_folders_title">Faldar möppur</string>
+    <string name="hidden_folders_unhide">Sýna möppu</string>
+    <string name="hidden_folders_empty">Engar faldar möppur</string>
 </resources>

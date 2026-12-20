@@ -283,7 +283,6 @@
     <string name="file_list_action_sort_order_ascending"> Ascendent</string>
     <string name="file_list_action_sort_directories_first">Carpetes primer</string>
     <string name="file_list_action_view_sort_path_specific">Només per a aquesta carpeta</string>
-    <string name="file_list_action_new_task">Finestra nova</string>
     <string name="file_list_action_navigate_up">Puja</string>
     <string name="file_list_action_navigate_to">Ves a</string>
     <string name="file_list_action_show_hidden_files">Mostra els fitxers ocults</string>
@@ -291,7 +290,7 @@
     <string name="file_list_action_open_in_terminal">Obre en el terminal</string>
     <string name="file_list_action_add_bookmark">Afegeix un marcador</string>
     <string name="file_list_action_create_shortcut">Crea una drecera</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Obre en una finestra nova</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Obre en un tauler nou</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_paste_move_title_format">S\'està movent %1$,d</string>
     <string name="file_list_paste_copy_title_format">S\'està copiant %1$,d</string>
@@ -613,4 +612,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Segueix a GitHub</string>
     <string name="about_author_twitter_title">Segueix al Twitter</string>
+    <string name="navigation_trash">Paperera</string>
+    <string name="settings_trash_enabled_title">Utilitza la paperera</string>
+    <string name="settings_standard_directory_path_title">Camí de la carpeta</string>
+    <string name="navigation_bookmark_choose_icon">Tria una icona</string>
+    <string name="trash_action_empty">Buida la paperera</string>
+    <string name="trash_action_restore">Restaura</string>
+    <string name="trash_action_delete">Suprimeix definitivament</string>
+    <string name="about_fork_author_title">Autor del fork</string>
+    <string name="about_original_project">Material Files original de Hai Zhang</string>
+    <string name="trash_title">Paperera</string>
+    <string name="trash_move_button">Mou a la paperera</string>
+    <string name="trash_empty">La paperera està buida</string>
+    <string name="settings_trash_retention_title">Buida la paperera després de</string>
+    <string name="trash_item_summary_format">De %1$s; S\'ha suprimit el %2$s</string>
+    <string name="trash_empty_confirm">Vols suprimir permanentment tot allò que hi ha a la paperera? Aquesta acció no es pot desfer.</string>
+    <string name="trash_restore_failed_format">No s\'ha pogut restaurar: %1$s</string>
+    <string name="about_fork_author_github">Autor del fork a GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo és un fork independent i no està afiliat ni avalat per Hai Zhang ni pel projecte original Material Files.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">S\'han mogut %d elements a la paperera</item>
+        <item quantity="other">S\'han mogut %d elements a la paperera</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Voleu suprimir %d elements definitivament? Aquesta acció no es pot desfer.</item>
+        <item quantity="other">Voleu suprimir %d elements definitivament? Aquesta acció no es pot desfer.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">S\'han restaurat %d elements</item>
+        <item quantity="other">S\'han restaurat %d elements</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Mai (només manualment)</item>
+        <item>7 dies</item>
+        <item>14 dies</item>
+        <item>30 dies</item>
+        <item>45 dies</item>
+        <item>90 dies</item>
+        <item>180 dies</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Tauler nou</string>
+    <string name="file_item_action_hide_folder">Amaga</string>
+    <string name="hidden_folders_title">Carpetes amagades</string>
+    <string name="hidden_folders_unhide">Mostra la carpeta</string>
+    <string name="hidden_folders_empty">No hi ha carpetes amagades</string>
 </resources>

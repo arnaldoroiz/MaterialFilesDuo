@@ -16,6 +16,7 @@ import androidx.annotation.StringRes
 import java8.nio.file.Path
 import java8.nio.file.Paths
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.app.application
 import me.zhanghai.android.files.about.AboutActivity
 import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
@@ -23,6 +24,7 @@ import me.zhanghai.android.files.compat.pathCompat
 import me.zhanghai.android.files.file.JavaFile
 import me.zhanghai.android.files.file.asFileSize
 import me.zhanghai.android.files.ftpserver.FtpServerActivity
+import me.zhanghai.android.files.trash.TrashActivity
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.settings.SettingsActivity
 import me.zhanghai.android.files.settings.StandardDirectoryListActivity
@@ -48,15 +50,10 @@ val navigationItems: List<NavigationItem?>
                 addAll(storageVolumeItems)
             }
             add(AddStorageItem())
-            val standardDirectoryItems = standardDirectoryItems
-            if (standardDirectoryItems.isNotEmpty()) {
+            val directoryItems = standardDirectoryItems + bookmarkDirectoryItems
+            if (directoryItems.isNotEmpty()) {
                 add(null)
-                addAll(standardDirectoryItems)
-            }
-            val bookmarkDirectoryItems = bookmarkDirectoryItems
-            if (bookmarkDirectoryItems.isNotEmpty()) {
-                add(null)
-                addAll(bookmarkDirectoryItems)
+                addAll(directoryItems)
             }
             add(null)
             addAll(menuItems)
@@ -209,7 +206,7 @@ private val standardDirectoryItems: List<NavigationItem>
 
 private class StandardDirectoryItem(
     private val standardDirectory: StandardDirectory
-) : PathItem(Paths.get(getExternalStorageDirectory(standardDirectory.relativePath))) {
+) : PathItem(standardDirectory.path) {
     init {
         require(standardDirectory.isEnabled)
     }
@@ -232,9 +229,12 @@ private class StandardDirectoryItem(
 val standardDirectories: List<StandardDirectory>
     get() {
         val settingsMap = Settings.STANDARD_DIRECTORY_SETTINGS.valueCompat.associateBy { it.id }
+        val paths = runCatching { org.json.JSONObject(Settings.STANDARD_DIRECTORY_PATHS.valueCompat) }
+            .getOrNull()
         return defaultStandardDirectories.map {
             val settings = settingsMap[it.key]
-            if (settings != null) it.withSettings(settings) else it
+            (if (settings != null) it.withSettings(settings) else it)
+                .withPath(paths?.optString(it.key)?.takeIf { path -> path.isNotEmpty() })
         }
     }
 
@@ -299,6 +299,10 @@ private val DEFAULT_STANDARD_DIRECTORIES = listOf(
         Environment.DIRECTORY_PICTURES, true
     ),
     StandardDirectory(
+        R.drawable.screenshot_icon_white_24dp, R.string.settings_bookmark_directory_screenshots,
+        "Pictures/Screenshots", true
+    ),
+    StandardDirectory(
         R.drawable.podcast_icon_white_24dp, R.string.navigation_standard_directory_podcasts,
         Environment.DIRECTORY_PODCASTS, false
     ),
@@ -329,7 +333,13 @@ internal fun getExternalStorageDirectory(relativePath: String): String =
 
 private val bookmarkDirectoryItems: List<NavigationItem>
     @Size(min = 0)
-    get() = Settings.BOOKMARK_DIRECTORIES.valueCompat.map { BookmarkDirectoryItem(it) }
+    get() = Settings.BOOKMARK_DIRECTORIES.valueCompat
+        .filterNot { bookmark ->
+            // Older installations stored Screenshots as a default bookmark.
+            bookmark.path == Paths.get(getExternalStorageDirectory("Pictures/Screenshots")) &&
+                bookmark.name == application.getString(R.string.settings_bookmark_directory_screenshots)
+        }
+        .map { BookmarkDirectoryItem(it) }
 
 private class BookmarkDirectoryItem(
     private val bookmarkDirectory: BookmarkDirectory
@@ -339,8 +349,8 @@ private class BookmarkDirectoryItem(
     override val id: Long
         get() = bookmarkDirectory.id
 
-    @DrawableRes
-    override val iconRes: Int = R.drawable.directory_icon_white_24dp
+    override val iconRes: Int
+        get() = BookmarkIcons.iconFor(bookmarkDirectory.id)
 
     override fun getTitle(context: Context): String = bookmarkDirectory.name
 
@@ -354,8 +364,12 @@ private class BookmarkDirectoryItem(
 }
 
 private val menuItems: List<NavigationItem>
-    @Size(3)
+    @Size(4)
     get() = listOf(
+        IntentMenuItem(
+            R.drawable.trash_icon_white_24dp, R.string.navigation_trash,
+            TrashActivity::class.createIntent()
+        ),
         IntentMenuItem(
             R.drawable.shared_directory_icon_white_24dp, R.string.navigation_ftp_server,
             FtpServerActivity::class.createIntent()
@@ -364,7 +378,7 @@ private val menuItems: List<NavigationItem>
             R.drawable.settings_icon_white_24dp, R.string.navigation_settings,
             SettingsActivity::class.createIntent()
         ),
-        IntentMenuItem(
+        AboutMenuItem(
             R.drawable.about_icon_white_24dp, R.string.navigation_about,
             AboutActivity::class.createIntent()
         )
@@ -377,7 +391,7 @@ private abstract class MenuItem(
     override fun getTitle(context: Context): String = context.getString(titleRes)
 }
 
-private class IntentMenuItem(
+private open class IntentMenuItem(
     @DrawableRes iconRes: Int,
     @StringRes titleRes: Int,
     private val intent: Intent
@@ -388,5 +402,15 @@ private class IntentMenuItem(
     override fun onClick(listener: Listener) {
         listener.launchIntent(intent)
         listener.closeNavigationDrawer()
+    }
+}
+
+private class AboutMenuItem(iconRes: Int, titleRes: Int, intent: Intent) :
+    IntentMenuItem(iconRes, titleRes, intent) {
+    override val holdToOpenMillis: Long = 3000
+
+    override fun onLongClick(listener: Listener): Boolean {
+        listener.showHiddenFolders()
+        return true
     }
 }

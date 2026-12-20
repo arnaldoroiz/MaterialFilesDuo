@@ -349,7 +349,6 @@
     <string name="file_list_action_sort_order_ascending">Vzestupně</string>
     <string name="file_list_action_sort_directories_first">Složky jako první</string>
     <string name="file_list_action_view_sort_path_specific">Jen pro tuto složku</string>
-    <string name="file_list_action_new_task">Nové okno</string>
     <string name="file_list_action_navigate_up">Nahoru</string>
     <string name="file_list_action_navigate_to">Jít na</string>
     <string name="file_list_action_show_hidden_files">Zobrazit skryté soubory</string>
@@ -357,7 +356,7 @@
     <string name="file_list_action_open_in_terminal">Otevřít v příkazovém řádku</string>
     <string name="file_list_action_add_bookmark">Přidat záložku</string>
     <string name="file_list_action_create_shortcut">Vytvořit zástupce</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Otevřít v novém okně</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Otevřít v novém panelu</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Název souboru</string>
     <string name="file_list_open_current_directory_format">Vybrat “%1$s”</string>
@@ -729,4 +728,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Sledovat na GitHubu</string>
     <string name="about_author_twitter_title">Sledovat na Twitteru</string>
+    <string name="navigation_trash">Koš</string>
+    <string name="settings_trash_enabled_title">Používat koš</string>
+    <string name="settings_standard_directory_path_title">Cesta ke složce</string>
+    <string name="navigation_bookmark_choose_icon">Vybrat ikonu</string>
+    <string name="trash_action_empty">Vysypat koš</string>
+    <string name="trash_action_restore">Obnovit</string>
+    <string name="trash_action_delete">Trvale smazat</string>
+    <string name="about_fork_author_title">Autor forku</string>
+    <string name="about_original_project">Původní Material Files od Hai Zhanga</string>
+    <string name="trash_title">Koš</string>
+    <string name="trash_move_button">Přesunout do koše</string>
+    <string name="trash_empty">Koš je prázdný</string>
+    <string name="settings_trash_retention_title">Vyprázdnit koš po</string>
+    <string name="trash_item_summary_format">Z %1$s; Smazáno %2$s</string>
+    <string name="trash_empty_confirm">Smazat vše v koši trvale? Tento krok nelze vrátit zpět.</string>
+    <string name="trash_restore_failed_format">Nelze obnovit: %1$s</string>
+    <string name="about_fork_author_github">Autor forku na GitHubu</string>
+    <string name="about_unaffiliated">MaterialFilesDuo je nezávislý fork a není spojen s Hai Zhangem ani původním projektem Material Files, ani není jimi podporován.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Přesunuto %d položek do koše</item>
+        <item quantity="other">Přesunuto %d položek do koše</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Trvale smazat %d položek? Tuto akci nelze vrátit.</item>
+        <item quantity="other">Trvale smazat %d položek? Tuto akci nelze vrátit.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Obnoveno %d položek</item>
+        <item quantity="other">Obnoveno %d položek</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Nikdy (pouze ručně)</item>
+        <item>7 dní</item>
+        <item>14 dní</item>
+        <item>30 dní</item>
+        <item>45 dní</item>
+        <item>90 dní</item>
+        <item>180 dní</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Nový panel</string>
+    <string name="file_item_action_hide_folder">Skrýt</string>
+    <string name="hidden_folders_title">Skryté složky</string>
+    <string name="hidden_folders_unhide">Zobrazit složku</string>
+    <string name="hidden_folders_empty">Žádné skryté složky</string>
 </resources>

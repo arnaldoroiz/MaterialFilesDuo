@@ -323,7 +323,6 @@
     <string name="file_list_action_sort_order_ascending">Ascendente</string>
     <string name="file_list_action_sort_directories_first">Pastas primeiro</string>
     <string name="file_list_action_view_sort_path_specific">Apenas para esta pasta</string>
-    <string name="file_list_action_new_task">Nova janela</string>
     <string name="file_list_action_navigate_up">Subir</string>
     <string name="file_list_action_navigate_to">Ir para</string>
     <string name="file_list_action_show_hidden_files">Mostrar ficheiros ocultos</string>
@@ -331,7 +330,7 @@
     <string name="file_list_action_open_in_terminal">Abrir no terminal</string>
     <string name="file_list_action_add_bookmark">Adicionar marcador</string>
     <string name="file_list_action_create_shortcut">Criar atalho</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Abrir em nova janela</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Abrir num novo painel</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Nome do ficheiro</string>
     <string name="file_list_open_current_directory_format">Selecionar “%1$s”</string>
@@ -699,4 +698,46 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Seguir em GitHub</string>
     <string name="about_author_twitter_title">Seguir em Twitter</string>
+    <string name="trash_move_button">Mover para a lixeira</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d item movido para a lixeira</item>
+        <item quantity="other">%d itens movidos para a lixeira</item>
+    </plurals>
+    <string name="navigation_trash">Lixeira</string>
+    <string name="trash_title">Lixeira</string>
+    <string name="trash_empty">A lixeira está vazia</string>
+    <string name="trash_item_summary_format">Origem: %1$s\nExcluído em: %2$s</string>
+    <string name="trash_action_restore">Restaurar</string>
+    <string name="trash_action_delete">Excluir permanentemente</string>
+    <string name="trash_action_empty">Esvaziar lixeira</string>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Excluir %d item permanentemente? Esta ação não pode ser desfeita.</item>
+        <item quantity="other">Excluir %d itens permanentemente? Esta ação não pode ser desfeita.</item>
+    </plurals>
+    <string name="trash_empty_confirm">Excluir permanentemente tudo que está na lixeira? Esta ação não pode ser desfeita.</string>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d item restaurado</item>
+        <item quantity="other">%d itens restaurados</item>
+    </plurals>
+    <string name="trash_restore_failed_format">Não foi possível restaurar: %1$s</string>
+    <string name="settings_trash_retention_title">Esvaziar a lixeira após</string>
+    <string-array name="settings_trash_retention_entries">
+        <item>Nunca (somente manualmente)</item>
+        <item>7 dias</item><item>14 dias</item><item>30 dias</item>
+        <item>45 dias</item><item>90 dias</item><item>180 dias</item>
+    </string-array>
+    <string name="settings_trash_enabled_title">Usar lixeira</string>
+    <string name="settings_standard_directory_path_title">Caminho da pasta</string>
+    <string name="navigation_bookmark_choose_icon">Escolher ícone</string>
+    <string name="about_fork_author_title">Autor do fork</string>
+    <string name="about_fork_author_name">dorak4i</string>
+    <string name="about_fork_author_github">Autor do fork no GitHub</string>
+    <string name="about_original_project">Material Files original, por Hai Zhang</string>
+    <string name="about_unaffiliated">MaterialFilesDuo é um fork independente e não é afiliado nem endossado por Hai Zhang ou pelo projeto Material Files original.</string>
+
+    <string name="file_item_action_open_panel">Novo painel</string>
+    <string name="file_item_action_hide_folder">Ocultar</string>
+    <string name="hidden_folders_title">Pastas ocultas</string>
+    <string name="hidden_folders_unhide">Mostrar pasta</string>
+    <string name="hidden_folders_empty">Nenhuma pasta oculta</string>
 </resources>

@@ -26,10 +26,32 @@
             android:paddingBottom="8dp"
             android:orientation="vertical">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/navigation_bookmark_choose_icon"
+                    android:textAppearance="?textAppearanceListItem" />
+                <ImageButton
+                    android:id="@+id/iconButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/navigation_bookmark_choose_icon"
+                    android:src="@drawable/directory_icon_white_24dp"
+                    android:tint="?colorControlNormal" />
+            </LinearLayout>
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/nameLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
                 android:hint="@string/navigation_edit_bookmark_directory_name">
 
                 <com.google.android.material.textfield.TextInputEditText

@@ -295,7 +295,6 @@
     <string name="file_list_action_sort_order_ascending">Ascending</string>
     <string name="file_list_action_sort_directories_first">Folders first</string>
     <string name="file_list_action_view_sort_path_specific">Only for this folder</string>
-    <string name="file_list_action_new_task">New window</string>
     <string name="file_list_action_navigate_up">Go up</string>
     <string name="file_list_action_navigate_to">Go to</string>
     <string name="file_list_navigate_to_title" translatable="false">@string/file_list_action_navigate_to</string>
@@ -305,7 +304,11 @@
     <string name="file_list_action_add_bookmark">Add bookmark</string>
     <string name="file_list_action_create_shortcut">Create shortcut</string>
     <string name="file_list_breadcrumb_action_copy_path" translatable="false">@string/file_list_action_copy_path</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Open in new window</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Open in new panel</string>
+    <string name="file_item_action_open_panel">New panel</string>
+    <string name="file_item_action_hide_folder">Hide</string>
+    <string name="hidden_folders_title">Hidden folders</string>
+    <string name="hidden_folders_unhide">Unhide folder</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_select_action_extract" translatable="false">@string/file_item_action_extract</string>
     <string name="file_list_select_action_archive" translatable="false">@string/file_item_action_archive</string>
@@ -810,10 +813,51 @@
     <string name="about_licenses_title">Licenses</string>
     <string name="about_privacy_policy_title">Privacy policy</string>
     <string name="about_author_title">Author</string>
+    <string name="about_fork_author_title">Fork author</string>
+    <string name="about_fork_author_name">dorak4i</string>
+    <string name="about_fork_author_github">Fork author on GitHub</string>
+    <string name="about_original_project">Original Material Files by Hai Zhang</string>
+    <string name="about_unaffiliated">MaterialFilesDuo is an independent fork and is not affiliated with or endorsed by Hai Zhang or the original Material Files project.</string>
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Follow on GitHub</string>
     <string name="about_author_twitter_title">Follow on Twitter</string>
 
     <string name="shortcut_downloads_title" translatable="false">@string/navigation_standard_directory_downloads</string>
     <string name="shortcut_ftp_server_title" translatable="false">@string/ftp_server_title</string>
+    <string name="trash_move_button">Move to trash</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Moved %d item to the trash</item>
+        <item quantity="other">Moved %d items to the trash</item>
+    </plurals>
+    <string name="navigation_trash">Trash</string>
+    <string name="trash_title">Trash</string>
+    <string name="trash_empty">The trash is empty</string>
+    <string name="trash_item_summary_format">From %1$s\nDeleted %2$s</string>
+    <string name="trash_action_restore">Restore</string>
+    <string name="trash_action_delete">Delete permanently</string>
+    <string name="trash_action_empty">Empty trash</string>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Delete %d item permanently? This can\u2019t be undone.</item>
+        <item quantity="other">Delete %d items permanently? This can\u2019t be undone.</item>
+    </plurals>
+    <string name="trash_empty_confirm">Delete everything in the trash permanently? This can\u2019t be undone.</string>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Restored %d item</item>
+        <item quantity="other">Restored %d items</item>
+    </plurals>
+    <string name="trash_restore_failed_format">Couldn\u2019t restore: %1$s</string>
+    <string name="settings_trash_retention_title">Empty the trash after</string>
+    <string name="settings_trash_enabled_title">Use trash</string>
+    <string name="settings_standard_directory_path_title">Folder path</string>
+    <string name="navigation_bookmark_choose_icon">Choose icon</string>
+    <string-array name="settings_trash_retention_entries">
+        <item>Never (only by hand)</item>
+        <item>7 days</item>
+        <item>14 days</item>
+        <item>30 days</item>
+        <item>45 days</item>
+        <item>90 days</item>
+        <item>180 days</item>
+    </string-array>
+    <string name="hidden_folders_empty">No hidden folders</string>
 </resources>

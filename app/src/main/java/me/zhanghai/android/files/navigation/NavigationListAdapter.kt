@@ -12,6 +12,10 @@ import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.RippleDrawable
+import android.os.Handler
+import android.os.Looper
+import android.view.MotionEvent
+import android.view.ViewConfiguration
 import android.util.TypedValue
 import android.view.ViewGroup
 import androidx.annotation.Px
@@ -231,7 +235,43 @@ class NavigationListAdapter(
                     return
                 }
                 binding.itemLayout.setOnClickListener { item.onClick(listener) }
-                binding.itemLayout.setOnLongClickListener { item.onLongClick(listener) }
+                if (item.holdToOpenMillis > 0) {
+                    binding.itemLayout.setOnLongClickListener(null)
+                    binding.itemLayout.isLongClickable = false
+                    val handler = Handler(Looper.getMainLooper())
+                    var held = false
+                    var downX = 0f
+                    var downY = 0f
+                    var pending: Runnable? = null
+                    binding.itemLayout.setOnTouchListener { view, event ->
+                        when (event.actionMasked) {
+                            MotionEvent.ACTION_DOWN -> {
+                                held = false
+                                downX = event.x
+                                downY = event.y
+                                pending = Runnable {
+                                    held = true
+                                    item.onLongClick(listener)
+                                }.also { handler.postDelayed(it, item.holdToOpenMillis) }
+                            }
+                            MotionEvent.ACTION_MOVE -> {
+                                val slop = ViewConfiguration.get(view.context).scaledTouchSlop
+                                if (kotlin.math.abs(event.x - downX) > slop ||
+                                    kotlin.math.abs(event.y - downY) > slop) {
+                                    pending?.let(handler::removeCallbacks)
+                                }
+                            }
+                            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                                pending?.let(handler::removeCallbacks)
+                                if (held) return@setOnTouchListener true
+                            }
+                        }
+                        false
+                    }
+                } else {
+                    binding.itemLayout.setOnTouchListener(null)
+                    binding.itemLayout.setOnLongClickListener { item.onLongClick(listener) }
+                }
                 binding.iconImage.setImageDrawable(item.getIcon(binding.iconImage.context))
                 binding.titleText.text = item.getTitle(binding.titleText.context)
                 binding.subtitleText.text = item.getSubtitle(binding.subtitleText.context)

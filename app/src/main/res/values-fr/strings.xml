@@ -323,7 +323,6 @@
     <string name="file_list_action_sort_order_ascending">Ascendant</string>
     <string name="file_list_action_sort_directories_first">Dossiers en premier</string>
     <string name="file_list_action_view_sort_path_specific">Seulement pour ce dossier</string>
-    <string name="file_list_action_new_task">Nouvelle fenêtre</string>
     <string name="file_list_action_navigate_up">Aller en haut</string>
     <string name="file_list_action_navigate_to">Aller à</string>
     <string name="file_list_action_show_hidden_files">Voir les fichiers cachés</string>
@@ -331,7 +330,7 @@
     <string name="file_list_action_open_in_terminal">Ouvrir dans le terminal</string>
     <string name="file_list_action_add_bookmark">Ajouter un marque-page</string>
     <string name="file_list_action_create_shortcut">Créer un raccourci</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Ouvrir dans une nouvelle fenêtre</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Ouvrir dans un nouveau panneau</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Nom de fichier</string>
     <string name="file_list_open_current_directory_format">Sélectionner \"%1$s\"</string>
@@ -706,4 +705,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Suivre sur GitHub</string>
     <string name="about_author_twitter_title">Suivre sur Twitter</string>
+    <string name="navigation_trash">Corbeille</string>
+    <string name="settings_trash_enabled_title">Utiliser la corbeille</string>
+    <string name="settings_standard_directory_path_title">Chemin du dossier</string>
+    <string name="navigation_bookmark_choose_icon">Choisir une icône</string>
+    <string name="trash_action_empty">Vider la corbeille</string>
+    <string name="trash_action_restore">Restaurer</string>
+    <string name="trash_action_delete">Supprimer définitivement</string>
+    <string name="about_fork_author_title">Auteur du fork</string>
+    <string name="about_original_project">Material Files original par Hai Zhang</string>
+    <string name="trash_title">Corbeille</string>
+    <string name="trash_move_button">Déplacer vers la corbeille</string>
+    <string name="trash_empty">La corbeille est vide</string>
+    <string name="settings_trash_retention_title">Vider la corbeille après</string>
+    <string name="trash_item_summary_format">De %1$s ; Supprimé le %2$s</string>
+    <string name="trash_empty_confirm">Supprimer définitivement tout le contenu de la corbeille ? Cette action est irréversible.</string>
+    <string name="trash_restore_failed_format">Impossible de restaurer : %1$s</string>
+    <string name="about_fork_author_github">Auteur du fork sur GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo est un fork indépendant et n’est ni affilié à Hai Zhang ni au projet original Material Files, ni approuvé par eux.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d éléments déplacés vers la corbeille</item>
+        <item quantity="other">%d éléments déplacés vers la corbeille</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Supprimer définitivement %d éléments ? Cette action est irréversible.</item>
+        <item quantity="other">Supprimer définitivement %d éléments ? Cette action est irréversible.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d éléments restaurés</item>
+        <item quantity="other">%d éléments restaurés</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Jamais (manuellement seulement)</item>
+        <item>7 jours</item>
+        <item>14 jours</item>
+        <item>30 jours</item>
+        <item>45 jours</item>
+        <item>90 jours</item>
+        <item>180 jours</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Nouveau panneau</string>
+    <string name="file_item_action_hide_folder">Masquer</string>
+    <string name="hidden_folders_title">Dossiers masqués</string>
+    <string name="hidden_folders_unhide">Afficher le dossier</string>
+    <string name="hidden_folders_empty">Aucun dossier masqué</string>
 </resources>

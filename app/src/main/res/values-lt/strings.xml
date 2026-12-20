@@ -328,7 +328,6 @@
     <string name="file_list_action_sort_order_ascending">Didėjantis</string>
     <string name="file_list_action_sort_directories_first">Aplankai pirmiausia</string>
     <string name="file_list_action_view_sort_path_specific">Tik šiam aplankui</string>
-    <string name="file_list_action_new_task">Naujas langas</string>
     <string name="file_list_action_navigate_up">Eiti į viršų</string>
     <string name="file_list_action_navigate_to">Eiti į</string>
     <string name="file_list_action_show_hidden_files">Rodyti paslėptus failus</string>
@@ -336,7 +335,7 @@
     <string name="file_list_action_open_in_terminal">Atidaryti terminale</string>
     <string name="file_list_action_add_bookmark">Pridėti žymę</string>
     <string name="file_list_action_create_shortcut">Sukurti spartųjį kelią</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Atidaryti naujame lange</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Atidaryti naujame skydelyje</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_paste_move_title_format">Perkeliama %1$,d</string>
     <string name="file_list_paste_copy_title_format">Kopijuojama %1$,d</string>
@@ -634,4 +633,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Sekti GitHub svetainėje</string>
     <string name="about_author_twitter_title">Sekti Twitter svetainėje</string>
+    <string name="navigation_trash">Šiukšlinė</string>
+    <string name="settings_trash_enabled_title">Naudoti šiukšlinę</string>
+    <string name="settings_standard_directory_path_title">Aplanko kelias</string>
+    <string name="navigation_bookmark_choose_icon">Pasirinkti piktogramą</string>
+    <string name="trash_action_empty">Ištuštinti šiukšlinę</string>
+    <string name="trash_action_restore">Atkurti</string>
+    <string name="trash_action_delete">Ištrinti visam laikui</string>
+    <string name="about_fork_author_title">Atšakos autorius</string>
+    <string name="about_original_project">Originalus Hai Zhang Material Files</string>
+    <string name="trash_title">Šiukšlinė</string>
+    <string name="trash_move_button">Perkelti į šiukšliadėžę</string>
+    <string name="trash_empty">Šiukšliadėžė tuščia</string>
+    <string name="settings_trash_retention_title">Ištuštinti šiukšliadėžę po</string>
+    <string name="trash_item_summary_format">Iš %1$s; Ištrinta %2$s</string>
+    <string name="trash_empty_confirm">Visam laikui ištrinti viską, kas yra šiukšliadėžėje? To atšaukti nebus galima.</string>
+    <string name="trash_restore_failed_format">Nepavyko atkurti: %1$s</string>
+    <string name="about_fork_author_github">Atšakos autorius „GitHub“</string>
+    <string name="about_unaffiliated">„MaterialFilesDuo“ yra nepriklausoma atšaka, nesusijusi su Hai Zhang ar originaliu „Material Files“ projektu ir jų neremiamas.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Į šiukšlinę perkelta %d elementų</item>
+        <item quantity="other">Į šiukšlinę perkelta %d elementų</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Visam laikui ištrinti %d elementų? Veiksmo anuliuoti negalima.</item>
+        <item quantity="other">Visam laikui ištrinti %d elementų? Veiksmo anuliuoti negalima.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Atkurta %d elementų</item>
+        <item quantity="other">Atkurta %d elementų</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Niekada (tik rankiniu būdu)</item>
+        <item>7 dienų</item>
+        <item>14 dienų</item>
+        <item>30 dienų</item>
+        <item>45 dienų</item>
+        <item>90 dienų</item>
+        <item>180 dienų</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Naujas skydelis</string>
+    <string name="file_item_action_hide_folder">Slėpti</string>
+    <string name="hidden_folders_title">Paslėpti aplankai</string>
+    <string name="hidden_folders_unhide">Rodyti aplanką</string>
+    <string name="hidden_folders_empty">Nėra paslėptų aplankų</string>
 </resources>

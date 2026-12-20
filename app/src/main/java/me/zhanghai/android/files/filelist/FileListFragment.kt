@@ -61,6 +61,7 @@ import me.zhanghai.android.files.app.application
 import me.zhanghai.android.files.app.clipboardManager
 import me.zhanghai.android.files.compat.checkSelfPermissionCompat
 import me.zhanghai.android.files.compat.setGroupDividerEnabledCompat
+import me.zhanghai.android.files.compat.setOptionalIconsVisibleCompat
 import me.zhanghai.android.files.databinding.FileListFragmentAppBarIncludeBinding
 import me.zhanghai.android.files.databinding.FileListFragmentBinding
 import me.zhanghai.android.files.databinding.FileListFragmentBottomBarIncludeBinding
@@ -288,6 +289,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
             ?.supportsChangeAnimations = false
         adapter = FileListAdapter(this)
         binding.recyclerView.adapter = adapter
+        if (suppressPanelEntryAnimation) {
+            adapter.animateListItems = false
+            savedPanelItemAnimator = binding.recyclerView.itemAnimator
+            binding.recyclerView.itemAnimator = null
+        }
         val fastScroller = ThemedFastScroller.create(binding.recyclerView)
         binding.recyclerView.setOnApplyWindowInsetsListener(
             ScrollingViewOnApplyWindowInsetsListener(binding.recyclerView, fastScroller)
@@ -435,15 +441,37 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         fileListObserved = true
         viewModel.fileListLiveData.observe(viewLifecycleOwner) { state ->
             onFileListChanged(state)
-            if (!panelActive && state is Success) {
+            if (!panelActive && !keepFileListReady && state is Success) {
                 viewModel.fileListLiveData.removeObservers(viewLifecycleOwner)
                 fileListObserved = false
             }
         }
     }
 
+    private var keepFileListReady = false
+    private var suppressPanelEntryAnimation = false
+    private var panelLoadStarted = false
+    private var savedPanelItemAnimator: RecyclerView.ItemAnimator? = null
+
+    fun prepareForPanelNavigation() {
+        keepFileListReady = true
+        suppressPanelEntryAnimation = true
+        panelLoadStarted = false
+        if (view != null) {
+            adapter.animateListItems = false
+            if (savedPanelItemAnimator == null) {
+                savedPanelItemAnimator = binding.recyclerView.itemAnimator
+            }
+            binding.recyclerView.itemAnimator = null
+            observeFileList()
+        }
+    }
+
     override fun onDestroyView() {
         fileListObserved = false
+        savedPanelItemAnimator = null
+        suppressPanelEntryAnimation = false
+        panelLoadStarted = false
         navigateUpBackCallback = null
         speedDialBackCallback = null
         super.onDestroyView()
@@ -451,6 +479,7 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     fun setPanelActive(active: Boolean) {
         panelActive = active
+        if (active) keepFileListReady = false
         if (this::binding.isInitialized) updatePanelDrawerLockMode()
         setMenuVisibility(active)
         navigateUpBackCallback?.isEnabled = active && viewModel.hasTrail &&
@@ -477,6 +506,9 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         super.onCreateOptionsMenu(menu, inflater)
 
         menuBinding = MenuBinding.inflate(menu, inflater)
+        menu.setOptionalIconsVisibleCompat()
+        menuBinding.showHiddenFilesItem.title =
+            getString(R.string.file_list_action_show_hidden_files) + "\u00A0\u00A0"
         menuBinding.viewSortItem.subMenu!!.setGroupDividerEnabledCompat(true)
         setUpSearchView()
     }
@@ -589,10 +621,6 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 viewModel.isViewSortPathSpecific = !menuBinding.viewSortPathSpecificItem.isChecked
                 true
             }
-            R.id.action_new_task -> {
-                newTask()
-                true
-            }
             R.id.action_navigate_up -> {
                 navigateUp()
                 true
@@ -680,6 +708,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
     }
 
     private fun onFileListChanged(stateful: Stateful<List<FileItem>>) {
+        if (suppressPanelEntryAnimation) {
+            if (stateful is Loading) panelLoadStarted = true
+            if (stateful is Success && !panelLoadStarted) return
+        }
         val files = stateful.value
         val isSearching = viewModel.searchState.isSearching
         // Directory observers may reload repeatedly while a file grows. Keep the current
@@ -692,7 +724,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         val hasFiles = !files.isNullOrEmpty()
         binding.swipeRefreshLayout.isRefreshing = stateful is Loading && (hasFiles || isSearching)
-        binding.progress.fadeToVisibilityUnsafe(stateful is Loading && !(hasFiles || isSearching))
+        if (suppressPanelEntryAnimation && stateful is Loading) {
+            binding.progress.visibility = View.GONE
+        } else {
+            binding.progress.fadeToVisibilityUnsafe(stateful is Loading && !(hasFiles || isSearching))
+        }
         binding.errorText.fadeToVisibilityUnsafe(stateful is Failure && !hasFiles)
         val throwable = (stateful as? Failure)?.throwable
         if (throwable != null) {
@@ -713,6 +749,16 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         }
         if (stateful is Success) {
             viewModel.pendingState?.let { layoutManager.onRestoreInstanceState(it) }
+            if (suppressPanelEntryAnimation) {
+                suppressPanelEntryAnimation = false
+                binding.recyclerView.postDelayed({
+                    if (view != null) {
+                        binding.recyclerView.itemAnimator = savedPanelItemAnimator
+                        savedPanelItemAnimator = null
+                        adapter.animateListItems = true
+                    }
+                }, 250)
+            }
         }
     }
 
@@ -810,10 +856,6 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         NavigateToPathDialogFragment.show(currentPath, this)
     }
 
-    private fun newTask() {
-        openInNewTask(currentPath)
-    }
-
     private fun refresh() {
         viewModel.reload()
     }
@@ -829,6 +871,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private fun updateAdapterFileList() {
         var files = viewModel.fileListStateful.value ?: return
+        files = files.filterNot {
+            me.zhanghai.android.files.navigation.HiddenFolders.contains(it.path) ||
+                it.path.fileName?.toString() == me.zhanghai.android.files.trash.Trash.DIRECTORY_NAME
+        }
         if (!Settings.FILE_LIST_SHOW_HIDDEN_FILES.valueCompat) {
             files = files.filterNot { it.isHidden }
         }
@@ -870,10 +916,8 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         clipboardManager.copyText(path.toUserFriendlyString(), requireContext())
     }
 
-    override fun openInNewTask(path: Path) {
-        val intent = FileListActivity.createViewIntent(path)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT or Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
-        startActivitySafe(intent)
+    override fun openInNewPanel(path: Path) {
+        (requireActivity() as FileListActivity).openInAdjacentPanel(path)
     }
 
     private fun onPickOptionsChanged(pickOptions: PickOptions?) {
@@ -1089,8 +1133,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
         ConfirmDeleteFilesDialogFragment.show(files, this)
     }
 
-    override fun deleteFiles(files: FileItemSet) {
-        FileJobService.delete(makePathListForJob(files), requireContext())
+    override fun deleteFiles(files: FileItemSet, permanent: Boolean) {
+        val paths = makePathListForJob(files)
+        if (permanent) FileJobService.delete(paths, requireContext())
+        else FileJobService.trash(paths, requireContext())
         viewModel.selectFiles(files, false)
     }
 
@@ -1373,6 +1419,15 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     override fun openFileWith(file: FileItem) {
         openFileWithIntent(file, true)
+    }
+
+    override fun openFolderInPanel(file: FileItem) {
+        (requireActivity() as FileListActivity).openInAdjacentPanel(file.path)
+    }
+
+    override fun hideFolder(file: FileItem) {
+        me.zhanghai.android.files.navigation.HiddenFolders.add(file.path)
+        updateAdapterFileList()
     }
 
     private fun openFileWithIntent(file: FileItem, withChooser: Boolean) {

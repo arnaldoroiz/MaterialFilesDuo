@@ -45,6 +45,8 @@ import java.util.Locale
 class FileListAdapter(
     private val listener: Listener
 ) : AnimatedListAdapter<FileItem, FileListAdapter.ViewHolder>(CALLBACK), PopupTextProvider {
+    var animateListItems = true
+
     private var isSearching = false
 
     private lateinit var _viewType: FileViewType
@@ -201,7 +203,10 @@ class FileListAdapter(
                 }
             }
             popupMenu = PopupMenu(menuButton.context, menuButton)
-                .apply { inflate(R.menu.file_item) }
+                .apply {
+                    inflate(R.menu.file_item)
+                    setForceShowIcon(true)
+                }
             menuButton.setOnClickListener { popupMenu.show() }
         }
     }
@@ -335,10 +340,21 @@ class FileListAdapter(
         menu.findItem(R.id.action_extract).isVisible = file.isArchiveFile
         menu.findItem(R.id.action_archive).isVisible = !isArchivePath
         menu.findItem(R.id.action_add_bookmark).isVisible = isDirectory
+        menu.findItem(R.id.action_open_with).isVisible = !isDirectory
+        menu.findItem(R.id.action_open_panel).isVisible = isDirectory
+        menu.findItem(R.id.action_hide_folder).isVisible = isDirectory && !isReadOnly
         holder.popupMenu.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.action_open_with -> {
                     listener.openFileWith(file)
+                    true
+                }
+                R.id.action_open_panel -> {
+                    listener.openFolderInPanel(file)
+                    true
+                }
+                R.id.action_hide_folder -> {
+                    listener.hideFolder(file)
                     true
                 }
                 R.id.action_cut -> {
@@ -402,7 +418,7 @@ class FileListAdapter(
     }
 
     override val isAnimationEnabled: Boolean
-        get() = Settings.FILE_LIST_ANIMATION.valueCompat
+        get() = animateListItems && Settings.FILE_LIST_ANIMATION.valueCompat
 
     companion object {
         private val PAYLOAD_STATE_CHANGED = Any()
@@ -472,6 +488,8 @@ class FileListAdapter(
         fun selectFiles(files: FileItemSet, selected: Boolean)
         fun openFile(file: FileItem)
         fun openFileWith(file: FileItem)
+        fun openFolderInPanel(file: FileItem)
+        fun hideFolder(file: FileItem)
         fun cutFile(file: FileItem)
         fun copyFile(file: FileItem)
         fun confirmDeleteFile(file: FileItem)

@@ -9,9 +9,14 @@ import android.app.Dialog
 import android.content.DialogInterface
 import android.os.Build
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatDialogFragment
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.util.getColorByAttr
 import me.zhanghai.android.files.file.asExternalStorageUri
 import me.zhanghai.android.files.provider.document.resolver.ExternalStorageProviderHacks
 import me.zhanghai.android.files.util.createIntent
@@ -24,8 +29,31 @@ class AddStorageDialogFragment : AppCompatDialogFragment() {
         MaterialAlertDialogBuilder(requireContext(), theme)
             .setTitle(R.string.storage_add_storage_title)
             .apply {
-                val items = STORAGE_TYPES.map { getString(it.first) }.toTypedArray<CharSequence>()
-                setItems(items) { _, which ->
+                val labels = STORAGE_TYPES.map { getString(it.first) }
+                val icons = STORAGE_TYPES.map { (title, _) ->
+                    when (title) {
+                        R.string.storage_add_storage_android_data,
+                        R.string.storage_add_storage_android_obb -> R.drawable.directory_icon_white_24dp
+                        R.string.storage_add_storage_document_tree -> R.drawable.sd_card_icon_white_24dp
+                        R.string.storage_add_storage_ftp_server -> R.drawable.shared_directory_icon_white_24dp
+                        R.string.storage_add_storage_sftp_server -> R.drawable.lock_icon_white_24dp
+                        R.string.storage_add_storage_smb_server -> R.drawable.computer_icon_white_24dp
+                        else -> R.drawable.web_icon_white_24dp
+                    }
+                }
+                val adapter = object : ArrayAdapter<String>(context,
+                    android.R.layout.simple_list_item_1, labels) {
+                    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                        val view = super.getView(position, convertView, parent) as TextView
+                        val icon = context.getDrawable(icons[position])?.mutate()
+                        icon?.setTint(context.getColorByAttr(android.R.attr.textColorSecondary))
+                        view.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, null, null, null)
+                        view.compoundDrawablePadding = (20 * resources.displayMetrics.density).toInt()
+                        view.minHeight = (52 * resources.displayMetrics.density).toInt()
+                        return view
+                    }
+                }
+                setAdapter(adapter) { _, which ->
                     startActivitySafe(STORAGE_TYPES[which].second)
                     finish()
                 }

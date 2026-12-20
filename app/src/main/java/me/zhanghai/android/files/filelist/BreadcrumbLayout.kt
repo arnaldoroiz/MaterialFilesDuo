@@ -160,7 +160,10 @@ class BreadcrumbLayout : HorizontalScrollView {
         for (index in itemsLayout.childCount..<data.paths.size) {
             val binding = BreadcrumbItemBinding.inflate(context.layoutInflater, itemsLayout, false)
             val menu = PopupMenu(popupContext, binding.root)
-                .apply { inflate(R.menu.file_list_breadcrumb) }
+                .apply {
+                    inflate(R.menu.file_list_breadcrumb)
+                    setForceShowIcon(true)
+                }
             binding.root.setOnLongClickListener {
                 menu.show()
                 true
@@ -194,8 +197,8 @@ class BreadcrumbLayout : HorizontalScrollView {
                         listener.copyPath(path)
                         true
                     }
-                    R.id.action_open_in_new_task -> {
-                        listener.openInNewTask(path)
+                    R.id.action_open_in_new_panel -> {
+                        listener.openInNewPanel(path)
                         true
                     }
                     else -> false
@@ -207,6 +210,6 @@ class BreadcrumbLayout : HorizontalScrollView {
     interface Listener {
         fun navigateTo(path: Path)
         fun copyPath(path: Path)
-        fun openInNewTask(path: Path)
+        fun openInNewPanel(path: Path)
     }
 }

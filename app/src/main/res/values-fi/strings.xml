@@ -262,7 +262,6 @@
     <string name="file_list_action_sort_order_ascending">Nouseva</string>
     <string name="file_list_action_sort_directories_first">Kansiot ensin</string>
     <string name="file_list_action_view_sort_path_specific">Vain tälle kansiolle</string>
-    <string name="file_list_action_new_task">Uusi ikkuna</string>
     <string name="file_list_action_navigate_up">Mene ylös</string>
     <string name="file_list_action_navigate_to">Mene…</string>
     <string name="file_list_action_show_hidden_files">Näytä piilotetut tiedostot</string>
@@ -270,7 +269,7 @@
     <string name="file_list_action_open_in_terminal">Avaa päätteessä</string>
     <string name="file_list_action_add_bookmark">Lisää kirjanmerkki</string>
     <string name="file_list_action_create_shortcut">Luo pikakuvake</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Avaa uudessa ikkunassa</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Avaa uudessa paneelissa</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_paste_move_title_format">Siirretään %1$,d</string>
     <string name="file_list_paste_copy_title_format">Kopioidaan %1$,d</string>
@@ -557,4 +556,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Seuraa GitHubissa</string>
     <string name="about_author_twitter_title">Seuraa Twitterissä</string>
+    <string name="navigation_trash">Roskakori</string>
+    <string name="settings_trash_enabled_title">Käytä roskakoria</string>
+    <string name="settings_standard_directory_path_title">Kansion polku</string>
+    <string name="navigation_bookmark_choose_icon">Valitse kuvake</string>
+    <string name="trash_action_empty">Tyhjennä roskakori</string>
+    <string name="trash_action_restore">Palauta</string>
+    <string name="trash_action_delete">Poista pysyvästi</string>
+    <string name="about_fork_author_title">Haaran tekijä</string>
+    <string name="about_original_project">Hai Zhangin alkuperäinen Material Files</string>
+    <string name="trash_title">Roskakori</string>
+    <string name="trash_move_button">Siirrä roskakoriin</string>
+    <string name="trash_empty">Roskakori on tyhjä</string>
+    <string name="settings_trash_retention_title">Tyhjennä roskakori seuraavan ajan kuluttua:</string>
+    <string name="trash_item_summary_format">Sijainnista %1$s; poistettu %2$s</string>
+    <string name="trash_empty_confirm">Poistetaanko kaikki roskakorissa olevat tiedostot pysyvästi? Tätä ei voi perua.</string>
+    <string name="trash_restore_failed_format">Ei voitu palauttaa: %1$s</string>
+    <string name="about_fork_author_github">Forkin tekijä GitHubissa</string>
+    <string name="about_unaffiliated">MaterialFilesDuo on itsenäinen forkki, eikä se ole sidoksissa Hai Zhangiin tai alkuperäiseen Material Files -projektiin eikä Hai Zhang tai alkuperäinen Material Files -projekti tue sitä.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d kohdetta siirretty roskakoriin</item>
+        <item quantity="other">%d kohdetta siirretty roskakoriin</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Poistetaanko %d kohdetta pysyvästi? Tätä ei voi kumota.</item>
+        <item quantity="other">Poistetaanko %d kohdetta pysyvästi? Tätä ei voi kumota.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d kohdetta palautettu</item>
+        <item quantity="other">%d kohdetta palautettu</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Ei koskaan (vain käsin)</item>
+        <item>7 päivää</item>
+        <item>14 päivää</item>
+        <item>30 päivää</item>
+        <item>45 päivää</item>
+        <item>90 päivää</item>
+        <item>180 päivää</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Uusi paneeli</string>
+    <string name="file_item_action_hide_folder">Piilota</string>
+    <string name="hidden_folders_title">Piilotetut kansiot</string>
+    <string name="hidden_folders_unhide">Näytä kansio</string>
+    <string name="hidden_folders_empty">Ei piilotettuja kansioita</string>
 </resources>

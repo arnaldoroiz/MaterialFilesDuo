@@ -349,7 +349,6 @@
     <string name="file_list_action_sort_order_ascending">Rosnąco</string>
     <string name="file_list_action_sort_directories_first">Najpierw katalogi</string>
     <string name="file_list_action_view_sort_path_specific">Tylko dla tego folderu</string>
-    <string name="file_list_action_new_task">Nowe okno</string>
     <string name="file_list_action_navigate_up">Idź w górę</string>
     <string name="file_list_action_navigate_to">Idź do</string>
     <string name="file_list_action_show_hidden_files">Pokazuj ukryte pliki</string>
@@ -357,7 +356,7 @@
     <string name="file_list_action_open_in_terminal">Otwórz w terminalu</string>
     <string name="file_list_action_add_bookmark">Dodaj zakładkę</string>
     <string name="file_list_action_create_shortcut">Utwórz skrót</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Otwórz w nowym oknie</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Otwórz w nowym panelu</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Nazwa pliku</string>
     <string name="file_list_open_current_directory_format">Wybierz „%1$s”</string>
@@ -735,4 +734,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Obserwuj na GitHubie</string>
     <string name="about_author_twitter_title">Obserwuj na Twitterze</string>
+    <string name="navigation_trash">Kosz</string>
+    <string name="settings_trash_enabled_title">Używaj kosza</string>
+    <string name="settings_standard_directory_path_title">Ścieżka folderu</string>
+    <string name="navigation_bookmark_choose_icon">Wybierz ikonę</string>
+    <string name="trash_action_empty">Opróżnij kosz</string>
+    <string name="trash_action_restore">Przywróć</string>
+    <string name="trash_action_delete">Usuń trwale</string>
+    <string name="about_fork_author_title">Autor forka</string>
+    <string name="about_original_project">Oryginalny Material Files autorstwa Hai Zhanga</string>
+    <string name="trash_title">Kosz</string>
+    <string name="trash_move_button">Przenieś do kosza</string>
+    <string name="trash_empty">Kosz jest pusty</string>
+    <string name="settings_trash_retention_title">Opróżnij kosz po</string>
+    <string name="trash_item_summary_format">Z %1$s; usunięto %2$s</string>
+    <string name="trash_empty_confirm">Usunąć na stałe wszystko z kosza? Tej czynności nie można cofnąć.</string>
+    <string name="trash_restore_failed_format">Nie udało się przywrócić: %1$s</string>
+    <string name="about_fork_author_github">Autor forka na GitHubie</string>
+    <string name="about_unaffiliated">MaterialFilesDuo to niezależny fork i nie jest powiązany z Hai Zhangiem ani z oryginalnym projektem Material Files ani nie jest przez nich wspierany.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Przeniesiono %d elementów do kosza</item>
+        <item quantity="other">Przeniesiono %d elementów do kosza</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Trwale usunąć %d elementów? Tej czynności nie można cofnąć.</item>
+        <item quantity="other">Trwale usunąć %d elementów? Tej czynności nie można cofnąć.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Przywrócono %d elementów</item>
+        <item quantity="other">Przywrócono %d elementów</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Nigdy (tylko ręcznie)</item>
+        <item>7 dni</item>
+        <item>14 dni</item>
+        <item>30 dni</item>
+        <item>45 dni</item>
+        <item>90 dni</item>
+        <item>180 dni</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Nowy panel</string>
+    <string name="file_item_action_hide_folder">Ukryj</string>
+    <string name="hidden_folders_title">Ukryte foldery</string>
+    <string name="hidden_folders_unhide">Pokaż folder</string>
+    <string name="hidden_folders_empty">Brak ukrytych folderów</string>
 </resources>

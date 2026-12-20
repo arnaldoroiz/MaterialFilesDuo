@@ -254,14 +254,13 @@
     <string name="file_list_action_sort_by_last_modified">Son düzenleme</string>
     <string name="file_list_action_sort_order_ascending">Artan</string>
     <string name="file_list_action_sort_directories_first">Önce klasörler</string>
-    <string name="file_list_action_new_task">Yeni pencere</string>
     <string name="file_list_action_navigate_up">Yukarı git</string>
     <string name="file_list_action_show_hidden_files">Gizli dosyaları göster</string>
     <string name="file_list_action_copy_path">Yolu kopyala</string>
     <string name="file_list_action_open_in_terminal">Terminalde aç</string>
     <string name="file_list_action_add_bookmark">Yer işareti ekle</string>
     <string name="file_list_action_create_shortcut">Kısayol oluştur</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Yeni pencerede aç</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Yeni panelde aç</string>
     <string name="file_list_paste_move_title_format">%1$,d taşınıyor</string>
     <string name="file_list_paste_copy_title_format">%1$,d kopyalanıyor</string>
     <string name="file_list_paste_extract_title_format">%1$,d çıkartılıyor</string>
@@ -546,4 +545,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">GitHub\'da takip edin</string>
     <string name="about_author_twitter_title">Twitter\'da takip edin</string>
+    <string name="navigation_trash">Çöp kutusu</string>
+    <string name="settings_trash_enabled_title">Çöp kutusunu kullan</string>
+    <string name="settings_standard_directory_path_title">Klasör yolu</string>
+    <string name="navigation_bookmark_choose_icon">Simge seç</string>
+    <string name="trash_action_empty">Çöp kutusunu boşalt</string>
+    <string name="trash_action_restore">Geri yükle</string>
+    <string name="trash_action_delete">Kalıcı olarak sil</string>
+    <string name="about_fork_author_title">Çatalın yazarı</string>
+    <string name="about_original_project">Hai Zhang tarafından geliştirilen özgün Material Files</string>
+    <string name="trash_title">Çöp kutusu</string>
+    <string name="trash_move_button">Çöp kutusuna taşı</string>
+    <string name="trash_empty">Çöp kutusu boş</string>
+    <string name="settings_trash_retention_title">Çöp kutusunu şu süreden sonra boşalt:</string>
+    <string name="trash_item_summary_format">%1$s konumundan; %2$s tarihinde silindi</string>
+    <string name="trash_empty_confirm">Çöp kutusundaki her şey kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="trash_restore_failed_format">Geri yüklenemedi: %1$s</string>
+    <string name="about_fork_author_github">GitHub\'daki çatallama yazarı</string>
+    <string name="about_unaffiliated">MaterialFilesDuo bağımsız bir çatallamadır ve Hai Zhang veya orijinal Material Files projesi ile bağlantılı değildir veya onlar tarafından desteklenmemektedir.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d öğe çöp kutusuna taşındı</item>
+        <item quantity="other">%d öğe çöp kutusuna taşındı</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">%d öğe kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</item>
+        <item quantity="other">%d öğe kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d öğe geri yüklendi</item>
+        <item quantity="other">%d öğe geri yüklendi</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Asla (yalnızca elle)</item>
+        <item>7 gün</item>
+        <item>14 gün</item>
+        <item>30 gün</item>
+        <item>45 gün</item>
+        <item>90 gün</item>
+        <item>180 gün</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Yeni panel</string>
+    <string name="file_item_action_hide_folder">Gizle</string>
+    <string name="hidden_folders_title">Gizli klasörler</string>
+    <string name="hidden_folders_unhide">Klasörü göster</string>
+    <string name="hidden_folders_empty">Gizli klasör yok</string>
 </resources>

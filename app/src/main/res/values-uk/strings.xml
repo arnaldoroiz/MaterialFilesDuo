@@ -351,7 +351,6 @@
     <string name="file_list_action_sort_order_ascending">Зростання</string>
     <string name="file_list_action_sort_directories_first">Теки спочатку</string>
     <string name="file_list_action_view_sort_path_specific">Тільки для цієї теки</string>
-    <string name="file_list_action_new_task">Нове вікно</string>
     <string name="file_list_action_navigate_up">Перейти вверх</string>
     <string name="file_list_action_navigate_to">Перейти в</string>
     <string name="file_list_action_show_hidden_files">Показати приховані файли</string>
@@ -359,7 +358,7 @@
     <string name="file_list_action_open_in_terminal">Відкрити в терміналі</string>
     <string name="file_list_action_add_bookmark">Додати закладку</string>
     <string name="file_list_action_create_shortcut">Створити скорочення</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Відкрити в новому вікні</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Відкрити в новій панелі</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Назва файлу</string>
     <string name="file_list_open_current_directory_format">Вибрати “%1$s”</string>
@@ -737,4 +736,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Стежити на GitHub</string>
     <string name="about_author_twitter_title">Стежити у Twitter</string>
+    <string name="navigation_trash">Кошик</string>
+    <string name="settings_trash_enabled_title">Використовувати кошик</string>
+    <string name="settings_standard_directory_path_title">Шлях до теки</string>
+    <string name="navigation_bookmark_choose_icon">Вибрати піктограму</string>
+    <string name="trash_action_empty">Очистити кошик</string>
+    <string name="trash_action_restore">Відновити</string>
+    <string name="trash_action_delete">Видалити назавжди</string>
+    <string name="about_fork_author_title">Автор форку</string>
+    <string name="about_original_project">Оригінальний Material Files від Hai Zhang</string>
+    <string name="trash_title">Кошик</string>
+    <string name="trash_move_button">Перемістити в кошик</string>
+    <string name="trash_empty">Кошик порожній</string>
+    <string name="settings_trash_retention_title">Очистити кошик через</string>
+    <string name="trash_item_summary_format">З %1$s; Видалено %2$s</string>
+    <string name="trash_empty_confirm">Остаточно видалити все з кошика? Цю дію неможливо скасувати.</string>
+    <string name="trash_restore_failed_format">Не вдалося відновити: %1$s</string>
+    <string name="about_fork_author_github">Автор форку на GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo є незалежним форком і не пов’язаний із Хаєм Чжаном або оригінальним проєктом Material Files і не підтримується ними.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">До кошика переміщено %d елементів</item>
+        <item quantity="other">До кошика переміщено %d елементів</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Назавжди видалити %d елементів? Цю дію неможливо скасувати.</item>
+        <item quantity="other">Назавжди видалити %d елементів? Цю дію неможливо скасувати.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Відновлено %d елементів</item>
+        <item quantity="other">Відновлено %d елементів</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Ніколи (лише вручну)</item>
+        <item>7 днів</item>
+        <item>14 днів</item>
+        <item>30 днів</item>
+        <item>45 днів</item>
+        <item>90 днів</item>
+        <item>180 днів</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Нова панель</string>
+    <string name="file_item_action_hide_folder">Приховати</string>
+    <string name="hidden_folders_title">Приховані папки</string>
+    <string name="hidden_folders_unhide">Показати папку</string>
+    <string name="hidden_folders_empty">Немає прихованих папок</string>
 </resources>

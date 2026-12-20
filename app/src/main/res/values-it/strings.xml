@@ -321,7 +321,6 @@
     <string name="file_list_action_sort_order_ascending">Crescente</string>
     <string name="file_list_action_sort_directories_first">Prima le cartelle</string>
     <string name="file_list_action_view_sort_path_specific">Solo per questa cartella</string>
-    <string name="file_list_action_new_task">Nuova finestra</string>
     <string name="file_list_action_navigate_up">Cartella superiore</string>
     <string name="file_list_action_navigate_to">Vai in</string>
     <string name="file_list_action_show_hidden_files">Mostra file nascosti</string>
@@ -329,7 +328,7 @@
     <string name="file_list_action_open_in_terminal">Apri nel terminale</string>
     <string name="file_list_action_add_bookmark">Aggiungi segnalibro</string>
     <string name="file_list_action_create_shortcut">Crea segnalibro</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Apri in una nuova finestra</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Apri in un nuovo pannello</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Nome del file</string>
     <string name="file_list_open_current_directory_format">Seleziona \"%1$s\"</string>
@@ -704,4 +703,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Segui su GitHub</string>
     <string name="about_author_twitter_title">Segui su Twitter</string>
+    <string name="navigation_trash">Cestino</string>
+    <string name="settings_trash_enabled_title">Usa il cestino</string>
+    <string name="settings_standard_directory_path_title">Percorso cartella</string>
+    <string name="navigation_bookmark_choose_icon">Scegli icona</string>
+    <string name="trash_action_empty">Svuota cestino</string>
+    <string name="trash_action_restore">Ripristina</string>
+    <string name="trash_action_delete">Elimina definitivamente</string>
+    <string name="about_fork_author_title">Autore del fork</string>
+    <string name="about_original_project">Material Files originale di Hai Zhang</string>
+    <string name="trash_title">Cestino</string>
+    <string name="trash_move_button">Sposta nel cestino</string>
+    <string name="trash_empty">Il cestino è vuoto</string>
+    <string name="settings_trash_retention_title">Svuota il cestino dopo</string>
+    <string name="trash_item_summary_format">Da %1$s; Eliminato il %2$s</string>
+    <string name="trash_empty_confirm">Eliminare definitivamente tutto ciò che si trova nel cestino? Questa operazione non può essere annullata.</string>
+    <string name="trash_restore_failed_format">Impossibile ripristinare: %1$s</string>
+    <string name="about_fork_author_github">Autore del fork su GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo è un fork indipendente e non è affiliato né sponsorizzato da Hai Zhang o dal progetto originale Material Files.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d elementi spostati nel cestino</item>
+        <item quantity="other">%d elementi spostati nel cestino</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Eliminare definitivamente %d elementi? Questa azione non può essere annullata.</item>
+        <item quantity="other">Eliminare definitivamente %d elementi? Questa azione non può essere annullata.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d elementi ripristinati</item>
+        <item quantity="other">%d elementi ripristinati</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Mai (solo manualmente)</item>
+        <item>7 giorni</item>
+        <item>14 giorni</item>
+        <item>30 giorni</item>
+        <item>45 giorni</item>
+        <item>90 giorni</item>
+        <item>180 giorni</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Nuovo pannello</string>
+    <string name="file_item_action_hide_folder">Nascondi</string>
+    <string name="hidden_folders_title">Cartelle nascoste</string>
+    <string name="hidden_folders_unhide">Mostra cartella</string>
+    <string name="hidden_folders_empty">Nessuna cartella nascosta</string>
 </resources>

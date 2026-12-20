@@ -405,7 +405,6 @@
     <string name="file_list_action_sort_order_ascending">تصاعدي</string>
     <string name="file_list_action_sort_directories_first">المجلدات أولًا</string>
     <string name="file_list_action_view_sort_path_specific">فقط لهذا المجلد</string>
-    <string name="file_list_action_new_task">نافذة جديدة</string>
     <string name="file_list_action_navigate_up">اذهب للأعلى</string>
     <string name="file_list_action_navigate_to">اذهب إلى</string>
     <string name="file_list_action_show_hidden_files">أظهر الملفات المخفية</string>
@@ -413,7 +412,7 @@
     <string name="file_list_action_open_in_terminal">افتح في الطرفية</string>
     <string name="file_list_action_add_bookmark">أضف إشارة مرجعية</string>
     <string name="file_list_action_create_shortcut">أنشئ اختصار</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">افتح في نافذة جديدة</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">فتح في لوحة جديدة</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">اسم الملف</string>
     <string name="file_list_open_current_directory_format">حدّد ”%1$s“</string>
@@ -797,4 +796,48 @@
     <string name="about_author_name_title">هاي تشانغ Hai Zhang</string>
     <string name="about_author_github_title">تابعني على GitHub</string>
     <string name="about_author_twitter_title">متابعة على Twitter</string>
+    <string name="navigation_trash">سلة المهملات</string>
+    <string name="settings_trash_enabled_title">استخدام سلة المهملات</string>
+    <string name="settings_standard_directory_path_title">مسار المجلد</string>
+    <string name="navigation_bookmark_choose_icon">اختيار أيقونة</string>
+    <string name="trash_action_empty">إفراغ سلة المهملات</string>
+    <string name="trash_action_restore">استعادة</string>
+    <string name="trash_action_delete">حذف نهائي</string>
+    <string name="about_fork_author_title">مؤلف النسخة المعدلة</string>
+    <string name="about_original_project">Material Files الأصلي من Hai Zhang</string>
+    <string name="trash_title">سلة المهملات</string>
+    <string name="trash_move_button">نقل إلى سلة المهملات</string>
+    <string name="trash_empty">سلة المهملات فارغة</string>
+    <string name="settings_trash_retention_title">إفراغ سلة المهملات بعد</string>
+    <string name="trash_item_summary_format">من %1$s؛ تم الحذف في %2$s</string>
+    <string name="trash_empty_confirm">هل تريد حذف كل شيء في سلة المهملات نهائيًا؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="trash_restore_failed_format">تعذّر الاستعادة: %1$s</string>
+    <string name="about_fork_author_github">مؤلف النسخة المشتقة على GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo هي نسخة مشتقة مستقلة وليست تابعة لهاي تشانغ أو مشروع Material Files الأصلي أو معتمدة منهما.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">تم نقل %d عنصر إلى سلة المهملات</item>
+        <item quantity="other">تم نقل %d عنصر إلى سلة المهملات</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">هل تريد حذف %d عنصر نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+        <item quantity="other">هل تريد حذف %d عنصر نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">تمت استعادة %d عنصر</item>
+        <item quantity="other">تمت استعادة %d عنصر</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>أبدًا (يدويًا فقط)</item>
+        <item>7 يوم</item>
+        <item>14 يوم</item>
+        <item>30 يوم</item>
+        <item>45 يوم</item>
+        <item>90 يوم</item>
+        <item>180 يوم</item>
+    </string-array>
+    <string name="file_item_action_open_panel">لوحة جديدة</string>
+    <string name="file_item_action_hide_folder">إخفاء</string>
+    <string name="hidden_folders_title">المجلدات المخفية</string>
+    <string name="hidden_folders_unhide">إظهار المجلد</string>
+    <string name="hidden_folders_empty">لا توجد مجلدات مخفية</string>
 </resources>

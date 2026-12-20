@@ -265,7 +265,6 @@
     <string name="file_list_action_sort_order_ascending">昇順</string>
     <string name="file_list_action_sort_directories_first">フォルダを先頭に表示する</string>
     <string name="file_list_action_view_sort_path_specific">このフォルダにのみ適用する</string>
-    <string name="file_list_action_new_task">新しいウィンドウ</string>
     <string name="file_list_action_navigate_up">上のパスへ移動</string>
     <string name="file_list_action_navigate_to">パスを入力して移動</string>
     <string name="file_list_action_show_hidden_files">隠しファイルを表示する</string>
@@ -273,7 +272,7 @@
     <string name="file_list_action_open_in_terminal">ターミナルで開く</string>
     <string name="file_list_action_add_bookmark">ブックマークに追加</string>
     <string name="file_list_action_create_shortcut">ショートカットを作成</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">新しいウィンドウで開く</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">新しいパネルで開く</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">ファイル名</string>
     <string name="file_list_open_current_directory_format">「%1$s」を選択</string>
@@ -642,4 +641,48 @@
     <string name="about_author_name_title">張海</string>
     <string name="about_author_github_title">GitHub でフォロー</string>
     <string name="about_author_twitter_title">Twitter でフォロー</string>
+    <string name="navigation_trash">ゴミ箱</string>
+    <string name="settings_trash_enabled_title">ゴミ箱を使用</string>
+    <string name="settings_standard_directory_path_title">フォルダーのパス</string>
+    <string name="navigation_bookmark_choose_icon">アイコンを選択</string>
+    <string name="trash_action_empty">ゴミ箱を空にする</string>
+    <string name="trash_action_restore">復元</string>
+    <string name="trash_action_delete">完全に削除</string>
+    <string name="about_fork_author_title">フォークの作者</string>
+    <string name="about_original_project">Hai Zhang による元の Material Files</string>
+    <string name="trash_title">ゴミ箱</string>
+    <string name="trash_move_button">ゴミ箱に移動</string>
+    <string name="trash_empty">ゴミ箱は空です</string>
+    <string name="settings_trash_retention_title">次の期間後にゴミ箱を空にする</string>
+    <string name="trash_item_summary_format">%1$sから；%2$sに削除</string>
+    <string name="trash_empty_confirm">ゴミ箱の中のすべてを完全に削除しますか？この操作は元に戻せません。</string>
+    <string name="trash_restore_failed_format">復元できませんでした：%1$s</string>
+    <string name="about_fork_author_github">GitHubのフォーク作成者</string>
+    <string name="about_unaffiliated">MaterialFilesDuoは独立したフォークであり、Hai Zhangまたは元のMaterial Filesプロジェクトと提携しているわけでも、承認されているわけでもありません。</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d 件の項目をゴミ箱に移動しました</item>
+        <item quantity="other">%d 件の項目をゴミ箱に移動しました</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">%d 件の項目を完全に削除しますか？この操作は元に戻せません。</item>
+        <item quantity="other">%d 件の項目を完全に削除しますか？この操作は元に戻せません。</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d 件の項目を復元しました</item>
+        <item quantity="other">%d 件の項目を復元しました</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>しない（手動のみ）</item>
+        <item>7 日</item>
+        <item>14 日</item>
+        <item>30 日</item>
+        <item>45 日</item>
+        <item>90 日</item>
+        <item>180 日</item>
+    </string-array>
+    <string name="file_item_action_open_panel">新しいパネル</string>
+    <string name="file_item_action_hide_folder">非表示</string>
+    <string name="hidden_folders_title">非表示のフォルダー</string>
+    <string name="hidden_folders_unhide">フォルダーを表示</string>
+    <string name="hidden_folders_empty">非表示のフォルダーはありません</string>
 </resources>

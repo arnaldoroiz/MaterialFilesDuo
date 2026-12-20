@@ -271,7 +271,6 @@
     <string name="file_list_action_sort_by_last_modified">آخرین تغییر</string>
     <string name="file_list_action_sort_order_ascending">بالا رونده</string>
     <string name="file_list_action_sort_directories_first">ابتدا شاخه‌ها</string>
-    <string name="file_list_action_new_task">پنجرهٔ جدید</string>
     <string name="file_list_action_navigate_up">برو بالا</string>
     <string name="file_list_action_navigate_to">رفتن به</string>
     <string name="file_list_action_show_hidden_files">نمایش پرونده‌های پنهان</string>
@@ -279,7 +278,7 @@
     <string name="file_list_action_open_in_terminal">گشودن در پایانه</string>
     <string name="file_list_action_add_bookmark">افزودن نشانک</string>
     <string name="file_list_action_create_shortcut">ایجاد میان‌بر</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">گشودن در پنجرهٔ جدید</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">باز کردن در پنل جدید</string>
     <string name="file_list_paste_move_title_format">در حال جابه‌جایی %1$,d</string>
     <string name="file_list_paste_copy_title_format">در حال رونوشت %1$,d</string>
     <string name="file_list_paste_extract_title_format">در حال استخراج %1$,d</string>
@@ -567,4 +566,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">پی‌گیری در گیت‌هاب</string>
     <string name="about_author_twitter_title">پی‌گیری در توییتر</string>
+    <string name="navigation_trash">سطل زباله</string>
+    <string name="settings_trash_enabled_title">استفاده از سطل زباله</string>
+    <string name="settings_standard_directory_path_title">مسیر پوشه</string>
+    <string name="navigation_bookmark_choose_icon">انتخاب نماد</string>
+    <string name="trash_action_empty">خالی کردن سطل زباله</string>
+    <string name="trash_action_restore">بازیابی</string>
+    <string name="trash_action_delete">حذف دائمی</string>
+    <string name="about_fork_author_title">سازنده انشعاب</string>
+    <string name="about_original_project">Material Files اصلی اثر Hai Zhang</string>
+    <string name="trash_title">سطل زباله</string>
+    <string name="trash_move_button">انتقال به سطل زباله</string>
+    <string name="trash_empty">سطل زباله خالی است</string>
+    <string name="settings_trash_retention_title">خالی کردن سطل زباله پس از</string>
+    <string name="trash_item_summary_format">از %1$s؛ حذف شده در %2$s</string>
+    <string name="trash_empty_confirm">آیا می‌خواهید همه موارد موجود در سطل زباله را برای همیشه حذف کنید؟ این عمل قابل بازگشت نیست.</string>
+    <string name="trash_restore_failed_format">بازیابی امکان‌پذیر نبود: %1$s</string>
+    <string name="about_fork_author_github">فورک نویسنده در GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo یک فورک مستقل است و وابسته به های ژانگ یا پروژه اصلی Material Files نیست و مورد تأیید آنها نیز قرار ندارد.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d مورد به سطل زباله منتقل شد</item>
+        <item quantity="other">%d مورد به سطل زباله منتقل شد</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">%d مورد برای همیشه حذف شود؟ این کار قابل بازگشت نیست.</item>
+        <item quantity="other">%d مورد برای همیشه حذف شود؟ این کار قابل بازگشت نیست.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d مورد بازیابی شد</item>
+        <item quantity="other">%d مورد بازیابی شد</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>هرگز (فقط دستی)</item>
+        <item>7 روز</item>
+        <item>14 روز</item>
+        <item>30 روز</item>
+        <item>45 روز</item>
+        <item>90 روز</item>
+        <item>180 روز</item>
+    </string-array>
+    <string name="file_item_action_open_panel">پنل جدید</string>
+    <string name="file_item_action_hide_folder">پنهان کردن</string>
+    <string name="hidden_folders_title">پوشه‌های پنهان</string>
+    <string name="hidden_folders_unhide">نمایش پوشه</string>
+    <string name="hidden_folders_empty">پوشه پنهانی وجود ندارد</string>
 </resources>

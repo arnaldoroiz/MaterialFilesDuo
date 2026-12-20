@@ -351,7 +351,6 @@
     <string name="file_list_action_sort_order_ascending">По возрастанию</string>
     <string name="file_list_action_sort_directories_first">Папки первые</string>
     <string name="file_list_action_view_sort_path_specific">Только для этой папки</string>
-    <string name="file_list_action_new_task">Новое окно</string>
     <string name="file_list_action_navigate_up">Вверх</string>
     <string name="file_list_action_navigate_to">Перейти к</string>
     <string name="file_list_action_show_hidden_files">Показывать скрытые файлы</string>
@@ -359,7 +358,7 @@
     <string name="file_list_action_open_in_terminal">Открыть в терминале</string>
     <string name="file_list_action_add_bookmark">Добавить закладку</string>
     <string name="file_list_action_create_shortcut">Создать ярлык</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Открыть в новом окне</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Открыть в новой панели</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Имя файла</string>
     <string name="file_list_open_current_directory_format">Выбрать “%1$s”</string>
@@ -737,4 +736,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Подписаться на GitHub</string>
     <string name="about_author_twitter_title">Подписаться в Twitter</string>
+    <string name="navigation_trash">Корзина</string>
+    <string name="settings_trash_enabled_title">Использовать корзину</string>
+    <string name="settings_standard_directory_path_title">Путь к папке</string>
+    <string name="navigation_bookmark_choose_icon">Выбрать значок</string>
+    <string name="trash_action_empty">Очистить корзину</string>
+    <string name="trash_action_restore">Восстановить</string>
+    <string name="trash_action_delete">Удалить навсегда</string>
+    <string name="about_fork_author_title">Автор форка</string>
+    <string name="about_original_project">Оригинальный Material Files от Hai Zhang</string>
+    <string name="trash_title">Корзина</string>
+    <string name="trash_move_button">Переместить в корзину</string>
+    <string name="trash_empty">Корзина пуста</string>
+    <string name="settings_trash_retention_title">Очистить корзину через</string>
+    <string name="trash_item_summary_format">Из %1$s; Удалено %2$s</string>
+    <string name="trash_empty_confirm">Удалить всё из корзины без возможности восстановления? Это действие нельзя отменить.</string>
+    <string name="trash_restore_failed_format">Не удалось восстановить: %1$s</string>
+    <string name="about_fork_author_github">Автор форка на GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo — это независимый форк, который не связан с Хаем Чжаном или оригинальным проектом Material Files и не поддерживается ими.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Перемещено в корзину: %d элементов</item>
+        <item quantity="other">Перемещено в корзину: %d элементов</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Удалить навсегда %d элементов? Это действие нельзя отменить.</item>
+        <item quantity="other">Удалить навсегда %d элементов? Это действие нельзя отменить.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Восстановлено элементов: %d</item>
+        <item quantity="other">Восстановлено элементов: %d</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Никогда (только вручную)</item>
+        <item>7 дней</item>
+        <item>14 дней</item>
+        <item>30 дней</item>
+        <item>45 дней</item>
+        <item>90 дней</item>
+        <item>180 дней</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Новая панель</string>
+    <string name="file_item_action_hide_folder">Скрыть</string>
+    <string name="hidden_folders_title">Скрытые папки</string>
+    <string name="hidden_folders_unhide">Показать папку</string>
+    <string name="hidden_folders_empty">Нет скрытых папок</string>
 </resources>

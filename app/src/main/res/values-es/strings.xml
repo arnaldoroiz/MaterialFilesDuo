@@ -321,7 +321,6 @@
     <string name="file_list_action_sort_order_ascending">Ascendente</string>
     <string name="file_list_action_sort_directories_first">Carpetas primero</string>
     <string name="file_list_action_view_sort_path_specific">Sólo para esta carpeta</string>
-    <string name="file_list_action_new_task">Nueva ventana</string>
     <string name="file_list_action_navigate_up">Subir</string>
     <string name="file_list_action_navigate_to">Ir a</string>
     <string name="file_list_action_show_hidden_files">Mostrar archivos ocultos</string>
@@ -329,7 +328,7 @@
     <string name="file_list_action_open_in_terminal">Abrir en terminal</string>
     <string name="file_list_action_add_bookmark">Añadir a favoritos</string>
     <string name="file_list_action_create_shortcut">Crear acceso directo</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Abrir en una nueva ventana</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Abrir en un panel nuevo</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Nombre del archivo</string>
     <string name="file_list_open_current_directory_format">Seleccionar “%1$s”</string>
@@ -704,4 +703,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Seguir en GitHub</string>
     <string name="about_author_twitter_title">Seguir en Twitter</string>
+    <string name="navigation_trash">Papelera</string>
+    <string name="settings_trash_enabled_title">Usar la papelera</string>
+    <string name="settings_standard_directory_path_title">Ruta de la carpeta</string>
+    <string name="navigation_bookmark_choose_icon">Elegir icono</string>
+    <string name="trash_action_empty">Vaciar papelera</string>
+    <string name="trash_action_restore">Restaurar</string>
+    <string name="trash_action_delete">Eliminar permanentemente</string>
+    <string name="about_fork_author_title">Autor del fork</string>
+    <string name="about_original_project">Material Files original de Hai Zhang</string>
+    <string name="trash_title">Papelera</string>
+    <string name="trash_move_button">Mover a la papelera</string>
+    <string name="trash_empty">La papelera está vacía</string>
+    <string name="settings_trash_retention_title">Vaciar la papelera después de</string>
+    <string name="trash_item_summary_format">De %1$s; Eliminado el %2$s</string>
+    <string name="trash_empty_confirm">¿Eliminar permanentemente todo lo que hay en la papelera? Esta acción no se puede deshacer.</string>
+    <string name="trash_restore_failed_format">No se ha podido restaurar: %1$s</string>
+    <string name="about_fork_author_github">Autor del fork en GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo es un fork independiente y no está afiliado ni respaldado por Hai Zhang ni por el proyecto original Material Files.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Se movieron %d elementos a la papelera</item>
+        <item quantity="other">Se movieron %d elementos a la papelera</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">¿Eliminar %d elementos permanentemente? Esta acción no se puede deshacer.</item>
+        <item quantity="other">¿Eliminar %d elementos permanentemente? Esta acción no se puede deshacer.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Se restauraron %d elementos</item>
+        <item quantity="other">Se restauraron %d elementos</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Nunca (solo manualmente)</item>
+        <item>7 días</item>
+        <item>14 días</item>
+        <item>30 días</item>
+        <item>45 días</item>
+        <item>90 días</item>
+        <item>180 días</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Panel nuevo</string>
+    <string name="file_item_action_hide_folder">Ocultar</string>
+    <string name="hidden_folders_title">Carpetas ocultas</string>
+    <string name="hidden_folders_unhide">Mostrar carpeta</string>
+    <string name="hidden_folders_empty">No hay carpetas ocultas</string>
 </resources>

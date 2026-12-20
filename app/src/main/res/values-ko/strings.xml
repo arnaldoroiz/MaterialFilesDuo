@@ -265,7 +265,6 @@
     <string name="file_list_action_sort_order_ascending">오름차순</string>
     <string name="file_list_action_sort_directories_first">폴더를 먼저 표시</string>
     <string name="file_list_action_view_sort_path_specific">이 폴더에만 적용</string>
-    <string name="file_list_action_new_task">새 창</string>
     <string name="file_list_action_navigate_up">상위 폴더로</string>
     <string name="file_list_action_navigate_to">이동</string>
     <string name="file_list_action_show_hidden_files">숨김 파일 표시</string>
@@ -273,7 +272,7 @@
     <string name="file_list_action_open_in_terminal">터미널에서 열기</string>
     <string name="file_list_action_add_bookmark">즐겨찾기에 추가</string>
     <string name="file_list_action_create_shortcut">바로가기 만들기</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">새 창에서 열기</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">새 패널에서 열기</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">파일 이름</string>
     <string name="file_list_open_current_directory_format">“%1$s” 선택</string>
@@ -642,4 +641,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">GitHub 팔로우하기</string>
     <string name="about_author_twitter_title">Twitter 팔로우하기</string>
+    <string name="navigation_trash">휴지통</string>
+    <string name="settings_trash_enabled_title">휴지통 사용</string>
+    <string name="settings_standard_directory_path_title">폴더 경로</string>
+    <string name="navigation_bookmark_choose_icon">아이콘 선택</string>
+    <string name="trash_action_empty">휴지통 비우기</string>
+    <string name="trash_action_restore">복원</string>
+    <string name="trash_action_delete">영구 삭제</string>
+    <string name="about_fork_author_title">포크 작성자</string>
+    <string name="about_original_project">Hai Zhang의 원본 Material Files</string>
+    <string name="trash_title">휴지통</string>
+    <string name="trash_move_button">휴지통으로 이동</string>
+    <string name="trash_empty">휴지통이 비어 있습니다</string>
+    <string name="settings_trash_retention_title">다음 시간 이후 휴지통 비우기</string>
+    <string name="trash_item_summary_format">%1$s에서; %2$s에 삭제됨</string>
+    <string name="trash_empty_confirm">휴지통에 있는 모든 항목을 영구적으로 삭제하시겠어요? 이 작업은 실행 취소할 수 없습니다.</string>
+    <string name="trash_restore_failed_format">복원할 수 없음: %1$s</string>
+    <string name="about_fork_author_github">GitHub의 포크 작성자</string>
+    <string name="about_unaffiliated">MaterialFilesDuo는 독립적인 포크이며 Hai Zhang 또는 원본 Material Files 프로젝트와 제휴 관계에 있거나 이들의 지원을 받지 않습니다.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">항목 %d개를 휴지통으로 이동했습니다</item>
+        <item quantity="other">항목 %d개를 휴지통으로 이동했습니다</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">항목 %d개를 영구 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</item>
+        <item quantity="other">항목 %d개를 영구 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">항목 %d개를 복원했습니다</item>
+        <item quantity="other">항목 %d개를 복원했습니다</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>안 함 (수동만)</item>
+        <item>7일</item>
+        <item>14일</item>
+        <item>30일</item>
+        <item>45일</item>
+        <item>90일</item>
+        <item>180일</item>
+    </string-array>
+    <string name="file_item_action_open_panel">새 패널</string>
+    <string name="file_item_action_hide_folder">숨기기</string>
+    <string name="hidden_folders_title">숨긴 폴더</string>
+    <string name="hidden_folders_unhide">폴더 표시</string>
+    <string name="hidden_folders_empty">숨긴 폴더가 없습니다</string>
 </resources>

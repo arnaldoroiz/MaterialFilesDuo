@@ -7,6 +7,7 @@ package me.zhanghai.android.files.navigation
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,10 +15,21 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.LinearLayoutManager
 import java8.nio.file.Path
+import java8.nio.file.Paths
+import java.net.URI
 import me.zhanghai.android.files.databinding.NavigationFragmentBinding
+import me.zhanghai.android.files.R
 import me.zhanghai.android.files.util.startActivitySafe
 
 class NavigationFragment : Fragment(), NavigationItem.Listener {
+    private val hiddenFoldersLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val uri = result.data?.getStringExtra(HiddenFoldersActivity.EXTRA_PATH) ?: return@registerForActivityResult
+        val path = runCatching { Paths.get(URI.create(uri)) }.getOrNull() ?: return@registerForActivityResult
+        listener.navigateTo(path)
+        listener.closeNavigationDrawer()
+    }
     private lateinit var binding: NavigationFragmentBinding
 
     private lateinit var adapter: NavigationListAdapter
@@ -74,6 +86,10 @@ class NavigationFragment : Fragment(), NavigationItem.Listener {
 
     override fun closeNavigationDrawer() {
         listener.closeNavigationDrawer()
+    }
+
+    override fun showHiddenFolders() {
+        hiddenFoldersLauncher.launch(Intent(requireContext(), HiddenFoldersActivity::class.java))
     }
 
     interface Listener {

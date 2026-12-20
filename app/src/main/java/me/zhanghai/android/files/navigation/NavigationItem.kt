@@ -30,11 +30,14 @@ abstract class NavigationItem {
 
     open fun onLongClick(listener: Listener): Boolean = false
 
+    open val holdToOpenMillis: Long = 0
+
     interface Listener {
         val currentPath: Path
         fun navigateTo(path: Path)
         fun navigateToRoot(path: Path)
         fun launchIntent(intent: Intent)
         fun closeNavigationDrawer()
+        fun showHiddenFolders()
     }
 }

@@ -8,6 +8,7 @@ package me.zhanghai.android.files.filelist
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.media.MediaPlayer
@@ -44,6 +45,7 @@ import me.zhanghai.android.files.util.createIntent
 import me.zhanghai.android.files.util.extraPath
 import me.zhanghai.android.files.util.putArgs
 import me.zhanghai.android.files.settings.Settings
+import me.zhanghai.android.files.navigation.HiddenFolders
 import me.zhanghai.android.files.util.valueCompat
 
 class FileListActivity : AppActivity() {
@@ -63,6 +65,31 @@ class FileListActivity : AppActivity() {
     private lateinit var indicator: PanelIndicator
     private val prepareSecondPanel = Runnable { ensureNextPanel() }
     fun isFirstPanelActive(): Boolean = activePanel == 0
+    fun openInAdjacentPanel(path: Path) {
+        val target = if (activePanel < panelCount - 1) activePanel + 1 else (activePanel - 1).coerceAtLeast(0)
+        if (target == activePanel) {
+            fragment.navigateTo(path)
+            return
+        }
+        if (!panels[target].isAdded) {
+            val panelIntent = Intent(intent).apply { extraPath = path }
+            panels[target] = FileListFragment()
+                .putArgs(FileListFragment.Args(panelIntent))
+                .also {
+                    it.setPanelActive(false)
+                    it.prepareForPanelNavigation()
+                }
+            supportFragmentManager.commitNow {
+                add(android.R.id.content, panels[target], "panel_$target")
+                setMaxLifecycle(panels[target], Lifecycle.State.STARTED)
+            }
+        } else {
+            panels[target].navigateTo(path)
+            panels[target].prepareForPanelNavigation()
+        }
+        positionPanels()
+        indicator.bringToFront()
+    }
     private val audioBackCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() { stopAudio() }
     }
@@ -103,7 +130,7 @@ class FileListActivity : AppActivity() {
                 if (Settings.RESTORE_PANEL_FOLDERS.valueCompat) {
                     stored.getString("path_$index", null)?.let { uri ->
                         runCatching { java8.nio.file.Paths.get(java.net.URI.create(uri)) }
-                            .getOrNull()?.let { panelIntent.extraPath = it }
+                            .getOrNull()?.let { panelIntent.extraPath = safePanelPath(it) }
                     }
                 }
                 FileListFragment().putArgs(FileListFragment.Args(panelIntent))
@@ -168,11 +195,18 @@ class FileListActivity : AppActivity() {
         if (Settings.RESTORE_PANEL_FOLDERS.valueCompat) {
             getSharedPreferences("panel_folders", MODE_PRIVATE).edit().apply {
                 panels.forEachIndexed { index, panel ->
-                    panel.currentPanelPathOrNull()?.let { putString("path_$index", it.toUri().toString()) }
+                    panel.currentPanelPathOrNull()?.let {
+                        putString("path_$index", safePanelPath(it).toUri().toString())
+                    }
                 }
             }.apply()
         }
     }
+
+    private fun safePanelPath(path: Path): Path =
+        if (HiddenFolders.containsOrDescendant(path)) {
+            java8.nio.file.Paths.get(Environment.getExternalStorageDirectory().absolutePath)
+        } else path
 
     private fun ensureNextPanel() {
         val next = activePanel + 1

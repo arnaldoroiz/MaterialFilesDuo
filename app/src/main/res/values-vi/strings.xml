@@ -252,7 +252,6 @@
     <string name="file_list_action_sort_by_last_modified">Thay đổi lần cuối</string>
     <string name="file_list_action_sort_order_ascending">Tăng dần</string>
     <string name="file_list_action_sort_directories_first">Thư mục lên trước</string>
-    <string name="file_list_action_new_task">Cửa sổ mới</string>
     <string name="file_list_action_navigate_up">Đi lên</string>
     <string name="file_list_action_navigate_to">Đi đến</string>
     <string name="file_list_action_show_hidden_files">Hiện các tệp ẩn</string>
@@ -260,7 +259,7 @@
     <string name="file_list_action_open_in_terminal">Mở trong cửa sổ dòng lệnh</string>
     <string name="file_list_action_add_bookmark">Thêm đánh dấu</string>
     <string name="file_list_action_create_shortcut">Tạo lối tắt</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Mở trong cửa sổ mới</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Mở trong bảng mới</string>
     <string name="file_list_paste_move_title_format">Đang di chuyển %1$,d</string>
     <string name="file_list_paste_copy_title_format">Đang sao chép %1$,d</string>
     <string name="file_list_paste_extract_title_format">Đang giải nén %1$,d</string>
@@ -545,4 +544,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Theo dõi trên GitHub</string>
     <string name="about_author_twitter_title">Theo dõi trên Twitter</string>
+    <string name="navigation_trash">Thùng rác</string>
+    <string name="settings_trash_enabled_title">Sử dụng thùng rác</string>
+    <string name="settings_standard_directory_path_title">Đường dẫn thư mục</string>
+    <string name="navigation_bookmark_choose_icon">Chọn biểu tượng</string>
+    <string name="trash_action_empty">Dọn sạch thùng rác</string>
+    <string name="trash_action_restore">Khôi phục</string>
+    <string name="trash_action_delete">Xóa vĩnh viễn</string>
+    <string name="about_fork_author_title">Tác giả bản phân nhánh</string>
+    <string name="about_original_project">Material Files gốc của Hai Zhang</string>
+    <string name="trash_title">Thùng rác</string>
+    <string name="trash_move_button">Chuyển vào thùng rác</string>
+    <string name="trash_empty">Thùng rác trống</string>
+    <string name="settings_trash_retention_title">Xóa sạch thùng rác sau</string>
+    <string name="trash_item_summary_format">Từ %1$s; Đã xóa vào %2$s</string>
+    <string name="trash_empty_confirm">Xóa vĩnh viễn mọi thứ trong thùng rác? Thao tác này không thể hoàn tác.</string>
+    <string name="trash_restore_failed_format">Không thể khôi phục: %1$s</string>
+    <string name="about_fork_author_github">Tác giả bản fork trên GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo là một bản fork độc lập và không liên kết với hoặc được chứng thực bởi Hai Zhang hay dự án Material Files ban đầu.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Đã chuyển %d mục vào thùng rác</item>
+        <item quantity="other">Đã chuyển %d mục vào thùng rác</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Xóa vĩnh viễn %d mục? Thao tác này không thể hoàn tác.</item>
+        <item quantity="other">Xóa vĩnh viễn %d mục? Thao tác này không thể hoàn tác.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">Đã khôi phục %d mục</item>
+        <item quantity="other">Đã khôi phục %d mục</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Không bao giờ (chỉ thực hiện thủ công)</item>
+        <item>7 ngày</item>
+        <item>14 ngày</item>
+        <item>30 ngày</item>
+        <item>45 ngày</item>
+        <item>90 ngày</item>
+        <item>180 ngày</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Bảng mới</string>
+    <string name="file_item_action_hide_folder">Ẩn</string>
+    <string name="hidden_folders_title">Thư mục đã ẩn</string>
+    <string name="hidden_folders_unhide">Hiện thư mục</string>
+    <string name="hidden_folders_empty">Không có thư mục đã ẩn</string>
 </resources>

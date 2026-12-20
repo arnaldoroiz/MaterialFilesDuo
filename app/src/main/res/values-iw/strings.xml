@@ -323,7 +323,6 @@
     <string name="file_list_action_sort_order_ascending">עולה</string>
     <string name="file_list_action_sort_directories_first">תיקיות תחילה</string>
     <string name="file_list_action_view_sort_path_specific">רק לתיקייה הזאת</string>
-    <string name="file_list_action_new_task">חלון חדש</string>
     <string name="file_list_action_navigate_up">עלה</string>
     <string name="file_list_action_navigate_to">מעבר אל</string>
     <string name="file_list_action_show_hidden_files">הצגת קבצים מוסתרים</string>
@@ -331,7 +330,7 @@
     <string name="file_list_action_open_in_terminal">פתיחה במסוף</string>
     <string name="file_list_action_add_bookmark">הוספת סימנייה</string>
     <string name="file_list_action_create_shortcut">יצירת קיצור דרך</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">פתיחה בחלון חדש</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">פתח בחלונית חדשה</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">שם קובץ</string>
     <string name="file_list_open_current_directory_format">בחירת „%1$s”</string>
@@ -706,4 +705,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">לעקוב ב-GitHub</string>
     <string name="about_author_twitter_title">לעקוב בטוויטר</string>
+    <string name="navigation_trash">אשפה</string>
+    <string name="settings_trash_enabled_title">שימוש באשפה</string>
+    <string name="settings_standard_directory_path_title">נתיב תיקייה</string>
+    <string name="navigation_bookmark_choose_icon">בחירת סמל</string>
+    <string name="trash_action_empty">ריקון האשפה</string>
+    <string name="trash_action_restore">שחזור</string>
+    <string name="trash_action_delete">מחיקה לצמיתות</string>
+    <string name="about_fork_author_title">יוצר הפיצול</string>
+    <string name="about_original_project">Material Files המקורי מאת Hai Zhang</string>
+    <string name="trash_title">אשפה</string>
+    <string name="trash_move_button">העברה לפח</string>
+    <string name="trash_empty">הפח ריק</string>
+    <string name="settings_trash_retention_title">רוקן את הפח לאחר</string>
+    <string name="trash_item_summary_format">מ-%1$s; נמחק ב-%2$s</string>
+    <string name="trash_empty_confirm">למחוק לצמיתות את כל מה שנמצא בפח? לא ניתן לבטל פעולה זו.</string>
+    <string name="trash_restore_failed_format">לא ניתן לשחזר: %1$s</string>
+    <string name="about_fork_author_github">מחבר הפורק ב-GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo הוא פורק עצמאי ואינו קשור או נתמך על ידי האי ז\'אנג או על ידי הפרויקט המקורי Material Files.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">%d פריטים הועברו לאשפה</item>
+        <item quantity="other">%d פריטים הועברו לאשפה</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">למחוק %d פריטים לצמיתות? לא ניתן לבטל פעולה זו.</item>
+        <item quantity="other">למחוק %d פריטים לצמיתות? לא ניתן לבטל פעולה זו.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d פריטים שוחזרו</item>
+        <item quantity="other">%d פריטים שוחזרו</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>לעולם לא (ידנית בלבד)</item>
+        <item>7 ימים</item>
+        <item>14 ימים</item>
+        <item>30 ימים</item>
+        <item>45 ימים</item>
+        <item>90 ימים</item>
+        <item>180 ימים</item>
+    </string-array>
+    <string name="file_item_action_open_panel">חלונית חדשה</string>
+    <string name="file_item_action_hide_folder">הסתרה</string>
+    <string name="hidden_folders_title">תיקיות מוסתרות</string>
+    <string name="hidden_folders_unhide">הצגת תיקייה</string>
+    <string name="hidden_folders_empty">אין תיקיות מוסתרות</string>
 </resources>

@@ -40,6 +40,18 @@
     <bool name="pref_default_value_material_design_3">false</bool>
     <string name="pref_key_restore_panel_folders">key_restore_panel_folders</string>
     <bool name="pref_default_value_restore_panel_folders">true</bool>
+    <string name="pref_key_trash_enabled">key_trash_enabled</string>
+    <string name="pref_key_standard_directory_paths">key_standard_directory_paths</string>
+    <string name="pref_key_bookmark_icons">key_bookmark_icons</string>
+    <string name="pref_default_value_bookmark_icons">{}</string>
+    <string name="pref_default_value_standard_directory_paths">{}</string>
+    <bool name="pref_default_value_trash_enabled">false</bool>
+    <string name="pref_key_trash_retention_days">key_trash_retention_days</string>
+    <string name="pref_default_value_trash_retention_days">30</string>
+    <string-array name="pref_entry_values_trash_retention_days">
+        <item>0</item><item>7</item><item>14</item><item>30</item>
+        <item>45</item><item>90</item><item>180</item>
+    </string-array>
     <string name="pref_key_panel_count">key_panel_count</string>
     <string name="pref_default_value_panel_count">2</string>
     <string-array name="pref_entry_values_panel_count">

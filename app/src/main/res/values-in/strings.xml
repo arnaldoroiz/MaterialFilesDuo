@@ -265,7 +265,6 @@
     <string name="file_list_action_sort_order_ascending">Naik</string>
     <string name="file_list_action_sort_directories_first">Folder di atas</string>
     <string name="file_list_action_view_sort_path_specific">Hanya untuk folder ini</string>
-    <string name="file_list_action_new_task">Jendela baru</string>
     <string name="file_list_action_navigate_up">Ke atas</string>
     <string name="file_list_action_navigate_to">Kunjungi</string>
     <string name="file_list_action_show_hidden_files">Tampilkan berkas tersembunyi</string>
@@ -273,7 +272,7 @@
     <string name="file_list_action_open_in_terminal">Buka di terminal</string>
     <string name="file_list_action_add_bookmark">Tambahkan bookmark</string>
     <string name="file_list_action_create_shortcut">Buat pintasan</string>
-    <string name="file_list_breadcrumb_action_open_in_new_task">Buka di jendela baru</string>
+    <string name="file_list_breadcrumb_action_open_in_new_panel">Buka di panel baru</string>
     <string name="file_list_select_title_format">%1$,d</string>
     <string name="file_list_create_file_name_hint">Nama berkas</string>
     <string name="file_list_open_current_directory_format">Pilih “%1$s”</string>
@@ -640,4 +639,48 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Ikuti di GitHub</string>
     <string name="about_author_twitter_title">Ikuti di Twitter</string>
+    <string name="navigation_trash">Sampah</string>
+    <string name="settings_trash_enabled_title">Gunakan sampah</string>
+    <string name="settings_standard_directory_path_title">Jalur folder</string>
+    <string name="navigation_bookmark_choose_icon">Pilih ikon</string>
+    <string name="trash_action_empty">Kosongkan sampah</string>
+    <string name="trash_action_restore">Pulihkan</string>
+    <string name="trash_action_delete">Hapus permanen</string>
+    <string name="about_fork_author_title">Pembuat fork</string>
+    <string name="about_original_project">Material Files asli oleh Hai Zhang</string>
+    <string name="trash_title">Sampah</string>
+    <string name="trash_move_button">Pindahkan ke tempat sampah</string>
+    <string name="trash_empty">Tempat sampah kosong</string>
+    <string name="settings_trash_retention_title">Kosongkan tempat sampah setelah</string>
+    <string name="trash_item_summary_format">Dari %1$s; Dihapus pada %2$s</string>
+    <string name="trash_empty_confirm">Hapus semua item di tempat sampah secara permanen? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="trash_restore_failed_format">Tidak dapat memulihkan: %1$s</string>
+    <string name="about_fork_author_github">Pembuat fork di GitHub</string>
+    <string name="about_unaffiliated">MaterialFilesDuo adalah fork independen dan tidak berafiliasi dengan atau didukung oleh Hai Zhang atau proyek Material Files yang asli.</string>
+    <plurals name="trash_moved_format">
+        <item quantity="one">Memindahkan %d item ke tempat sampah</item>
+        <item quantity="other">Memindahkan %d item ke tempat sampah</item>
+    </plurals>
+    <plurals name="trash_delete_confirm_format">
+        <item quantity="one">Menghapus %d item secara permanen? Tindakan ini tidak dapat dibatalkan.</item>
+        <item quantity="other">Hapus %d item secara permanen? Tindakan ini tidak dapat dibatalkan.</item>
+    </plurals>
+    <plurals name="trash_restored_format">
+        <item quantity="one">%d item dipulihkan</item>
+        <item quantity="other">%d item dipulihkan</item>
+    </plurals>
+    <string-array name="settings_trash_retention_entries">
+        <item>Tidak pernah (hanya secara manual)</item>
+        <item>7 hari</item>
+        <item>14 hari</item>
+        <item>30 hari</item>
+        <item>45 hari</item>
+        <item>90 hari</item>
+        <item>180 hari</item>
+    </string-array>
+    <string name="file_item_action_open_panel">Panel baru</string>
+    <string name="file_item_action_hide_folder">Sembunyikan</string>
+    <string name="hidden_folders_title">Folder tersembunyi</string>
+    <string name="hidden_folders_unhide">Tampilkan folder</string>
+    <string name="hidden_folders_empty">Tidak ada folder tersembunyi</string>
 </resources>

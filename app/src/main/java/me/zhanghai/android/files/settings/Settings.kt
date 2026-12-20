@@ -10,8 +10,6 @@ import android.text.TextUtils
 import java8.nio.file.Path
 import java8.nio.file.Paths
 import me.zhanghai.android.files.R
-import me.zhanghai.android.files.app.application
-import me.zhanghai.android.files.compat.EnvironmentCompat2
 import me.zhanghai.android.files.filelist.FileSortOptions
 import me.zhanghai.android.files.filelist.FileViewType
 import me.zhanghai.android.files.filelist.OpenApkDefaultAction
@@ -23,9 +21,15 @@ import me.zhanghai.android.files.storage.PrimaryStorageVolume
 import me.zhanghai.android.files.storage.Storage
 import me.zhanghai.android.files.theme.custom.ThemeColor
 import me.zhanghai.android.files.theme.night.NightMode
-import java.io.File
 
 object Settings {
+    val TRASH_ENABLED: SettingLiveData<Boolean> =
+        BooleanSettingLiveData(R.string.pref_key_trash_enabled,
+            R.bool.pref_default_value_trash_enabled)
+
+    val TRASH_RETENTION_DAYS: SettingLiveData<String> =
+        StringSettingLiveData(R.string.pref_key_trash_retention_days,
+            R.string.pref_default_value_trash_retention_days)
     val RESTORE_PANEL_FOLDERS: SettingLiveData<Boolean> =
         BooleanSettingLiveData(R.string.pref_key_restore_panel_folders,
             R.bool.pref_default_value_restore_panel_folders)
@@ -142,22 +146,16 @@ object Settings {
     val STANDARD_DIRECTORY_SETTINGS: SettingLiveData<List<StandardDirectorySettings>> =
         ParcelValueSettingLiveData(R.string.pref_key_standard_directory_settings, emptyList())
 
+    val STANDARD_DIRECTORY_PATHS: SettingLiveData<String> =
+        StringSettingLiveData(R.string.pref_key_standard_directory_paths,
+            R.string.pref_default_value_standard_directory_paths)
+
+    val BOOKMARK_ICONS: SettingLiveData<String> =
+        StringSettingLiveData(R.string.pref_key_bookmark_icons,
+            R.string.pref_default_value_bookmark_icons)
+
     val BOOKMARK_DIRECTORIES: SettingLiveData<List<BookmarkDirectory>> =
-        ParcelValueSettingLiveData(
-            R.string.pref_key_bookmark_directories, listOf(
-                BookmarkDirectory(
-                    application.getString(R.string.settings_bookmark_directory_screenshots),
-                    Paths.get(
-                        File(
-                            @Suppress("DEPRECATION")
-                            Environment.getExternalStoragePublicDirectory(
-                                Environment.DIRECTORY_PICTURES
-                            ), EnvironmentCompat2.DIRECTORY_SCREENSHOTS
-                        ).absolutePath
-                    )
-                )
-            )
-        )
+        ParcelValueSettingLiveData(R.string.pref_key_bookmark_directories, emptyList())
 
     val ROOT_STRATEGY: SettingLiveData<RootStrategy> =
         EnumSettingLiveData(
