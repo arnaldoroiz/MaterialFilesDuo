@@ -46,6 +46,8 @@ import me.zhanghai.android.files.provider.smb.client.SymbolicLinkReparseData
 import me.zhanghai.android.files.util.enumSetOf
 import me.zhanghai.android.files.util.takeIfNotEmpty
 import java.io.IOException
+import java.io.BufferedOutputStream
+import java.io.OutputStream
 import java.net.URI
 
 object SmbFileSystemProvider : FileSystemProvider(), PathObservableProvider, Searchable {
@@ -130,6 +132,11 @@ object SmbFileSystemProvider : FileSystemProvider(), PathObservableProvider, Sea
         file as? SmbPath ?: throw ProviderMismatchException(file.toString())
         throw UnsupportedOperationException()
     }
+
+    // Coalesce small writes into one MiB network requests with bounded memory use.
+    @Throws(IOException::class)
+    override fun newOutputStream(file: Path, vararg options: OpenOption): OutputStream =
+        BufferedOutputStream(super.newOutputStream(file, *options), 1024 * 1024)
 
     @Throws(IOException::class)
     override fun newByteChannel(

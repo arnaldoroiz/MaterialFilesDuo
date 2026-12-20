@@ -746,4 +746,20 @@
     <string name="hidden_folders_title">Pastas ocultas</string>
     <string name="hidden_folders_unhide">Mostrar pasta</string>
     <string name="hidden_folders_empty">Nenhuma pasta oculta</string>
+    <string name="settings_servers_title">Servidores de rede</string>
+    <string name="settings_standard_directory_reorder">Arraste para reordenar</string>
+    <string name="settings_export_servers_title">Exportar servidores</string>
+    <string name="settings_export_servers_summary">Salvar servidores SMB, FTP, SFTP e WebDAV sem as senhas</string>
+    <string name="settings_import_servers_title">Importar servidores</string>
+    <string name="settings_import_servers_summary">Adicionar servidores de um arquivo exportado; informe as senhas novamente</string>
+    <string name="settings_import_servers_error">Este arquivo não é uma exportação de servidores</string>
+    <string name="storage_edit_sftp_server_private_key_saved_helper">Chave salva (escolha um arquivo para substituí-la)</string>
+    <plurals name="settings_export_servers_done_format">
+        <item quantity="one">%d servidor exportado</item>
+        <item quantity="other">%d servidores exportados</item>
+    </plurals>
+    <plurals name="settings_import_servers_done_format">
+        <item quantity="one">%d servidor importado</item>
+        <item quantity="other">%d servidores importados</item>
+    </plurals>
 </resources>

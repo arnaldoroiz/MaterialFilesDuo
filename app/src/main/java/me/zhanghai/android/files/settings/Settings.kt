@@ -40,7 +40,8 @@ object Settings {
     val STORAGES: SettingLiveData<List<Storage>> =
         ParcelValueSettingLiveData(
             R.string.pref_key_storages,
-            listOf(FileSystemRoot(null, true), PrimaryStorageVolume(null, true))
+            listOf(FileSystemRoot(null, true), PrimaryStorageVolume(null, true)),
+            isEncrypted = true
         )
 
     val FILE_LIST_DEFAULT_DIRECTORY: SettingLiveData<Path> =
@@ -145,6 +146,10 @@ object Settings {
 
     val STANDARD_DIRECTORY_SETTINGS: SettingLiveData<List<StandardDirectorySettings>> =
         ParcelValueSettingLiveData(R.string.pref_key_standard_directory_settings, emptyList())
+
+    val STANDARD_DIRECTORY_ORDER: SettingLiveData<String> =
+        StringSettingLiveData(R.string.pref_key_standard_directory_order,
+            R.string.pref_default_value_standard_directory_order)
 
     val STANDARD_DIRECTORY_PATHS: SettingLiveData<String> =
         StringSettingLiveData(R.string.pref_key_standard_directory_paths,

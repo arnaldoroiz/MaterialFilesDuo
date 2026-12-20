@@ -42,13 +42,7 @@ val navigationItems: List<NavigationItem?>
     get() =
         mutableListOf<NavigationItem?>().apply {
             addAll(storageItems)
-            if (Environment::class.supportsExternalStorageManager()) {
-                // Starting with R, we can get read/write access to non-primary storage volumes with
-                // MANAGE_EXTERNAL_STORAGE. However before R, we only have read-only access to them
-                // and need to use the Storage Access Framework instead, so hide them in this case
-                // to avoid confusion.
-                addAll(storageVolumeItems)
-            }
+            addAll(storageVolumeItems)
             add(AddStorageItem())
             val directoryItems = standardDirectoryItems + bookmarkDirectoryItems
             if (directoryItems.isNotEmpty()) {
@@ -231,11 +225,12 @@ val standardDirectories: List<StandardDirectory>
         val settingsMap = Settings.STANDARD_DIRECTORY_SETTINGS.valueCompat.associateBy { it.id }
         val paths = runCatching { org.json.JSONObject(Settings.STANDARD_DIRECTORY_PATHS.valueCompat) }
             .getOrNull()
+        val order = Settings.STANDARD_DIRECTORY_ORDER.valueCompat.split('|')
         return defaultStandardDirectories.map {
             val settings = settingsMap[it.key]
             (if (settings != null) it.withSettings(settings) else it)
                 .withPath(paths?.optString(it.key)?.takeIf { path -> path.isNotEmpty() })
-        }
+        }.sortedWith(compareBy { val index = order.indexOf(it.key); if (index < 0) Int.MAX_VALUE else index })
     }
 
 private const val relativePathSeparator = ":"

@@ -12,7 +12,10 @@ import java.net.UnknownHostException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
-import jcifs.context.SingletonContext
+import jcifs.config.PropertyConfiguration
+import jcifs.context.BaseContext
+import jcifs.CIFSContext
+import java.util.Properties
 import jcifs.smb.SmbException
 import jcifs.smb.SmbFile
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -45,9 +48,19 @@ class LanSmbServerListLiveData : CloseableLiveData<Stateful<List<LanSmbServer>>>
             val servers = oldServers?.toMutableSet() ?: mutableSetOf()
             try {
                 val newServers = mutableSetOf<LanSmbServer>()
+                val scanContext = BaseContext(PropertyConfiguration(Properties().apply {
+                    setProperty("jcifs.netbios.cachePolicy", "0")
+                    setProperty("jcifs.smb.client.maxVersion", "SMB1")
+                    setProperty("jcifs.netbios.retryTimeout", "1500")
+                    setProperty("jcifs.smb.client.connTimeout", "1500")
+                    setProperty("jcifs.smb.client.soTimeout", "1500")
+                    setProperty("jcifs.smb.client.responseTimeout", "1500")
+                }))
+                try {
                 Executors.newFixedThreadPool(60).asCoroutineDispatcher().use { dispatcher ->
                     runBlocking {
-                        merge(getServersByComputerBrowserService(), getServersByScanningSubnet())
+                        merge(getServersByComputerBrowserService(scanContext),
+                            getServersByScanningSubnet(scanContext))
                             .flowOn(dispatcher)
                             .collect {
                                 servers += it
@@ -55,6 +68,9 @@ class LanSmbServerListLiveData : CloseableLiveData<Stateful<List<LanSmbServer>>>
                                 newServers += it
                             }
                     }
+                }
+                } finally {
+                    scanContext.close()
                 }
                 // Remove old servers that aren't found anymore.
                 servers.retainAll(newServers)
@@ -71,18 +87,18 @@ class LanSmbServerListLiveData : CloseableLiveData<Stateful<List<LanSmbServer>>>
     // it doesn't have a good standalone Java implementation and Samba doesn't support it.
     // https://social.technet.microsoft.com/Forums/en-US/bd0af6aa-51ec-477a-8c81-888a4e60bd94/master-browser-service-broken-after-creator-update#2c6b9e65-da8a-4e41-a2cb-db086443ef87
     // https://docs.microsoft.com/en-nz/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows
-    private fun getServersByComputerBrowserService(): Flow<LanSmbServer> =
+    private fun getServersByComputerBrowserService(context: CIFSContext): Flow<LanSmbServer> =
         channelFlow {
             launch {
                 @Suppress("DEPRECATION")
-                val lan = SmbFile("smb://")
+                val lan = SmbFile("smb://", context)
                 val domains = try {
                     lan.listFiles()
                 } catch (e: SmbException) {
                     e.printStackTrace()
                     return@launch
                 }
-                val nameServiceClient = SingletonContext.getInstance().nameServiceClient
+                val nameServiceClient = context.nameServiceClient
                 for (domain in domains) {
                     launch {
                         val servers = try {
@@ -109,14 +125,14 @@ class LanSmbServerListLiveData : CloseableLiveData<Stateful<List<LanSmbServer>>>
             }
         }
 
-    private fun getServersByScanningSubnet(): Flow<LanSmbServer> =
+    private fun getServersByScanningSubnet(context: CIFSContext): Flow<LanSmbServer> =
         channelFlow {
             launch {
                 val localAddress = InetAddress::class.getLocalAddress()
                 if (localAddress !is Inet4Address || !localAddress.isSiteLocalAddress) {
                     return@launch
                 }
-                val nameServiceClient = SingletonContext.getInstance().nameServiceClient
+                val nameServiceClient = context.nameServiceClient
                 for (address in localAddress.getSubnetAddresses()) {
                     launch {
                         val nbtAddresses = try {

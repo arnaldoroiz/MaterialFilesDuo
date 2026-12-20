@@ -860,4 +860,20 @@
         <item>180 days</item>
     </string-array>
     <string name="hidden_folders_empty">No hidden folders</string>
+    <string name="settings_servers_title">Network servers</string>
+    <string name="settings_standard_directory_reorder">Drag to reorder</string>
+    <string name="storage_edit_sftp_server_private_key_saved_helper">Saved key (choose a file to replace it)</string>
+    <string name="settings_export_servers_title">Export servers</string>
+    <string name="settings_export_servers_summary">Save SMB, FTP, SFTP and WebDAV servers without passwords</string>
+    <string name="settings_import_servers_title">Import servers</string>
+    <string name="settings_import_servers_summary">Add servers from an export; enter passwords again afterward</string>
+    <string name="settings_import_servers_error">This file is not a server export</string>
+    <plurals name="settings_export_servers_done_format">
+        <item quantity="one">Exported %d server</item>
+        <item quantity="other">Exported %d servers</item>
+    </plurals>
+    <plurals name="settings_import_servers_done_format">
+        <item quantity="one">Imported %d server</item>
+        <item quantity="other">Imported %d servers</item>
+    </plurals>
 </resources>
