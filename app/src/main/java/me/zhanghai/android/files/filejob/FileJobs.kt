@@ -46,6 +46,7 @@ import me.zhanghai.android.files.file.loadFileItem
 import me.zhanghai.android.files.filelist.OpenFileAsDialogActivity
 import me.zhanghai.android.files.filelist.OpenFileAsDialogFragment
 import me.zhanghai.android.files.provider.archive.archiveFile
+import me.zhanghai.android.files.provider.archive.archiveClearPasswords
 import me.zhanghai.android.files.provider.archive.archiver.ArchiveWriter
 import me.zhanghai.android.files.provider.archive.createArchiveRootPath
 import me.zhanghai.android.files.provider.archive.isArchivePath
@@ -754,6 +755,17 @@ class CopyFileJob(private val sources: List<Path>, private val targetDirectory: 
     @Throws(IOException::class)
     override fun run() {
         val isExtract = sources.all { it.isArchivePath }
+        val archives = if (isExtract) sources.distinctBy { it.fileSystem } else emptyList()
+        archives.forEach { it.archiveClearPasswords() }
+        try {
+            runCopy(isExtract)
+        } finally {
+            archives.forEach { it.archiveClearPasswords() }
+        }
+    }
+
+    @Throws(IOException::class)
+    private fun runCopy(isExtract: Boolean) {
         var scanInfo: ScanInfo? = null
         while (scanInfo == null) {
             try {

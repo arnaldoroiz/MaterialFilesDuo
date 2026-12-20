@@ -13,6 +13,11 @@ fun Path.archiveAddPassword(password: String) {
     fileSystem.addPassword(password)
 }
 
+fun Path.archiveClearPasswords() {
+    this as? ArchivePath ?: throw ProviderMismatchException(toString())
+    fileSystem.clearPasswords()
+}
+
 val Path.archiveFile: Path
     get() {
         this as? ArchivePath ?: throw ProviderMismatchException(toString())

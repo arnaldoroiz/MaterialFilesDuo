@@ -121,6 +121,16 @@ internal class ArchiveFileSystem(
         }
     }
 
+    fun clearPasswords() {
+        synchronized(lock) {
+            passwords = emptyList()
+            // An encrypted header must be read again with a new password.
+            entries = null
+            tree = null
+            isRefreshNeeded = true
+        }
+    }
+
     fun refresh() {
         synchronized(lock) {
             if (!isOpen) {
