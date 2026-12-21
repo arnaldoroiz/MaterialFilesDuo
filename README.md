@@ -19,7 +19,6 @@ I used third-party apps to make up for those missing features, but I never stopp
 - Encrypt saved network server credentials on the device and import or export server settings without passwords.
 - Disable automatic cloud backup and device-to-device data transfer.
 - Built-in icon choices for bookmarks folders.
-- Private hide folders from management, touch "About" menu by 3s to reveal them;
 - A few quality-of-life improvements to make the app feel even secure and smoother.
 
 Some of these features are optional and can be customized in the app's settings.
